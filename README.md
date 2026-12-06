@@ -30,6 +30,10 @@ Press **Control+K** to paste a Grok share link. If a share link is already copie
 
 After install, Grok for macOS checks GitHub Releases on launch. If a newer build exists, it asks to update, then replaces itself and reopens.
 
+## Feedback
+
+Choose **Help → Send Feedback…** in the app to open an email draft to caedcros@gmail.com. Review and send it from your email app; the app does not send diagnostics automatically.
+
 New public releases are published when you **tag** a version or run the **Release macOS app** workflow manually. Pushes to `main` still build and upload artifacts for checking, but do not bump “latest” automatically.
 
 The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question.
