@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* GrokShareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* GrokShareApp.swift */; };
+		A10000000000000000000001 /* GrokApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* GrokApp.swift */; };
 		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* ContentView.swift */; };
 		A10000000000000000000003 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* WebView.swift */; };
 		A10000000000000000000004 /* ShareLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* ShareLinkSheet.swift */; };
-		A10000000000000000000005 /* GrokShareURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* GrokShareURL.swift */; };
+		A10000000000000000000005 /* GrokURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* GrokURL.swift */; };
 		A10000000000000000000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* Assets.xcassets */; };
 		A10000000000000000000008 /* AutoUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* AutoUpdater.swift */; };
 		A10000000000000000000009 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* AppModel.swift */; };
@@ -19,18 +19,18 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A20000000000000000000001 /* GrokShareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokShareApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000001 /* GrokApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* ShareLinkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareLinkSheet.swift; sourceTree = "<group>"; };
-		A20000000000000000000005 /* GrokShareURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokShareURL.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* GrokURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokURL.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2000000000000000000000B /* AutoUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoUpdater.swift; sourceTree = "<group>"; };
 		A2000000000000000000000C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		A2000000000000000000000D /* apply-app.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "apply-app.sh"; path = "../Scripts/apply-app.sh"; sourceTree = "<group>"; };
 		A20000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A20000000000000000000008 /* GrokShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GrokShare.entitlements; sourceTree = "<group>"; };
-		A20000000000000000000009 /* GrokShare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrokShare.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000008 /* Grok.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Grok.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000009 /* Grok.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Grok.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,33 +47,33 @@
 		A40000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				A40000000000000000000002 /* GrokShare */,
+				A40000000000000000000002 /* Grok */,
 				A40000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		A40000000000000000000002 /* GrokShare */ = {
+		A40000000000000000000002 /* Grok */ = {
 			isa = PBXGroup;
 			children = (
-				A20000000000000000000001 /* GrokShareApp.swift */,
+				A20000000000000000000001 /* GrokApp.swift */,
 				A2000000000000000000000C /* AppModel.swift */,
 				A20000000000000000000002 /* ContentView.swift */,
 				A20000000000000000000003 /* WebView.swift */,
 				A20000000000000000000004 /* ShareLinkSheet.swift */,
-				A20000000000000000000005 /* GrokShareURL.swift */,
+				A20000000000000000000005 /* GrokURL.swift */,
 				A2000000000000000000000B /* AutoUpdater.swift */,
 				A2000000000000000000000D /* apply-app.sh */,
 				A20000000000000000000006 /* Assets.xcassets */,
 				A20000000000000000000007 /* Info.plist */,
-				A20000000000000000000008 /* GrokShare.entitlements */,
+				A20000000000000000000008 /* Grok.entitlements */,
 			);
-			path = GrokShare;
+			path = Grok;
 			sourceTree = "<group>";
 		};
 		A40000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A20000000000000000000009 /* GrokShare.app */,
+				A20000000000000000000009 /* Grok.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,21 +81,22 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A50000000000000000000001 /* GrokShare */ = {
+		A50000000000000000000001 /* Grok */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A70000000000000000000003 /* Build configuration list for PBXNativeTarget "GrokShare" */;
+			buildConfigurationList = A70000000000000000000003 /* Build configuration list for PBXNativeTarget "Grok" */;
 			buildPhases = (
 				A60000000000000000000001 /* Sources */,
 				A30000000000000000000001 /* Frameworks */,
+				A60000000000000000000003 /* Generate App Icon Sizes */,
 				A60000000000000000000002 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = GrokShare;
-			productName = GrokShare;
-			productReference = A20000000000000000000009 /* GrokShare.app */;
+			name = Grok;
+			productName = Grok;
+			productReference = A20000000000000000000009 /* Grok.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -113,7 +114,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A70000000000000000000001 /* Build configuration list for PBXProject "GrokShare" */;
+			buildConfigurationList = A70000000000000000000001 /* Build configuration list for PBXProject "Grok" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -126,7 +127,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A50000000000000000000001 /* GrokShare */,
+				A50000000000000000000001 /* Grok */,
 			);
 		};
 /* End PBXProject section */
@@ -143,17 +144,46 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A60000000000000000000003 /* Generate App Icon Sizes */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Scripts/generate-app-icon.sh",
+				"$(SRCROOT)/Grok/Resources/GrokAppIcon.png",
+			);
+			name = "Generate App Icon Sizes";
+			outputPaths = (
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-16.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-16@2x.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-32.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-32@2x.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-128.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-128@2x.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-256.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-256@2x.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-512.png",
+				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-512@2x.png",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"${SRCROOT}/Scripts/generate-app-icon.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		A60000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000001 /* GrokShareApp.swift in Sources */,
+				A10000000000000000000001 /* GrokApp.swift in Sources */,
 				A10000000000000000000009 /* AppModel.swift in Sources */,
 				A10000000000000000000002 /* ContentView.swift in Sources */,
 				A10000000000000000000003 /* WebView.swift in Sources */,
 				A10000000000000000000004 /* ShareLinkSheet.swift in Sources */,
-				A10000000000000000000005 /* GrokShareURL.swift in Sources */,
+				A10000000000000000000005 /* GrokURL.swift in Sources */,
 				A10000000000000000000008 /* AutoUpdater.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -198,19 +228,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = GrokShare/GrokShare.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Grok/Grok.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = GrokShare/Info.plist;
+				INFOPLIST_FILE = Grok/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.caedmoncrosby.GrokShare;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caedmoncrosby.Grok;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -221,19 +251,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = GrokShare/GrokShare.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Grok/Grok.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = GrokShare/Info.plist;
+				INFOPLIST_FILE = Grok/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.caedmoncrosby.GrokShare;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caedmoncrosby.Grok;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -243,7 +273,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A70000000000000000000001 /* Build configuration list for PBXProject "GrokShare" */ = {
+		A70000000000000000000001 /* Build configuration list for PBXProject "Grok" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A90000000000000000000001 /* Debug */,
@@ -252,7 +282,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A70000000000000000000003 /* Build configuration list for PBXNativeTarget "GrokShare" */ = {
+		A70000000000000000000003 /* Build configuration list for PBXNativeTarget "Grok" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A90000000000000000000003 /* Debug */,

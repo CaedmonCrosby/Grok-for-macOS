@@ -1,10 +1,10 @@
 import AppKit
 import Foundation
 
-/// Checks GitHub Releases and replaces this app from GrokShare.app.zip.
+/// Checks GitHub Releases and replaces this app from Grok.app.zip.
 enum AutoUpdater {
-    private static let repoAPI = URL(string: "https://api.github.com/repos/CaedmonCrosby/GrokShare/releases/latest")!
-    private static let userAgent = "GrokShare-Updater"
+    private static let repoAPI = URL(string: "https://api.github.com/repos/CaedmonCrosby/Grok-for-macOS/releases/latest")!
+    private static let userAgent = "Grok-Updater"
     private static let lastCheckKey = "AutoUpdater.lastCheck"
     private static let checkInterval: TimeInterval = 7 * 24 * 60 * 60
 
@@ -31,11 +31,11 @@ enum AutoUpdater {
 
         let remote = release.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
         guard isNewer(remote, than: current) else { return }
-        guard let asset = release.assets.first(where: { $0.name == "GrokShare.app.zip" }) else { return }
+        guard let asset = release.assets.first(where: { $0.name == "Grok.app.zip" }) else { return }
 
         let alert = NSAlert()
-        alert.messageText = "Update GrokShare?"
-        alert.informativeText = "Version \(remote) is ready. GrokShare will close, update, and reopen."
+        alert.messageText = "Update Grok for macOS?"
+        alert.informativeText = "Version \(remote) is ready. Grok for macOS will close, update, and reopen."
         alert.alertStyle = .informational
         alert.addButton(withTitle: "Update")
         alert.addButton(withTitle: "Later")
@@ -67,7 +67,7 @@ enum AutoUpdater {
 
     @MainActor
     private static func downloadAndInstall(asset: GitHubAsset) async throws {
-        let work = FileManager.default.temporaryDirectory.appendingPathComponent("GrokShareUpdate-\(UUID().uuidString)", isDirectory: true)
+        let work = FileManager.default.temporaryDirectory.appendingPathComponent("GrokUpdate-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
 
         let archiveURL = work.appendingPathComponent(asset.name)
@@ -81,7 +81,7 @@ enum AutoUpdater {
         try FileManager.default.createDirectory(at: unzipDir, withIntermediateDirectories: true)
         try run("/usr/bin/ditto", args: ["-x", "-k", archiveURL.path, unzipDir.path])
         guard let newApp = findApp(in: unzipDir) else {
-            throw UpdateError.message("The update zip did not contain GrokShare.app.")
+            throw UpdateError.message("The update zip did not contain Grok.app.")
         }
 
         guard let bundledApply = Bundle.main.url(forResource: "apply-app", withExtension: "sh") else {
@@ -96,7 +96,7 @@ enum AutoUpdater {
         let script = """
         #!/bin/bash
         set -euo pipefail
-        while pgrep -x GrokShare >/dev/null 2>&1; do sleep 0.4; done
+        while pgrep -x Grok >/dev/null 2>&1; do sleep 0.4; done
         sleep 0.6
         \(shellQuote(applyCopy.path)) \(shellQuote(newApp.path)) \(shellQuote(dest)) --open
         """
@@ -117,7 +117,7 @@ enum AutoUpdater {
         guard let kids = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else {
             return nil
         }
-        if let direct = kids.first(where: { $0.lastPathComponent == "GrokShare.app" }) {
+        if let direct = kids.first(where: { $0.lastPathComponent == "Grok.app" }) {
             return direct
         }
         for kid in kids where kid.hasDirectoryPath {

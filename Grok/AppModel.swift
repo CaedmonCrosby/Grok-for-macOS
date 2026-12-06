@@ -10,7 +10,7 @@ final class AppModel: ObservableObject {
 
     func openShareSheet() {
         let clip = NSPasteboard.general.string(forType: .string) ?? ""
-        if GrokShareURL.parse(clip) != nil {
+        if GrokURL.parse(clip) != nil {
             shareLinkText = clip.trimmingCharacters(in: .whitespacesAndNewlines)
         } else {
             shareLinkText = ""

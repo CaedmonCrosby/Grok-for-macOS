@@ -1,6 +1,6 @@
 import Foundation
 
-enum GrokShareURL {
+enum GrokURL {
     private static let allowedHosts: Set<String> = [
         "grok.com",
         "www.grok.com",

@@ -24,11 +24,13 @@ xcuserdata/
 .idea/
 
 # Accidental local extract of release zip
-GrokShare-1/
-GrokShare-*/
+Grok-for-macOS-1/
+Grok-for-macOS-*/
 dist/
 DerivedData/
 
+# Generated app icon sizes
+Grok/Assets.xcassets/AppIcon.appiconset/icon-*.png
 
 # Node (icon rasterize only)
 node_modules/

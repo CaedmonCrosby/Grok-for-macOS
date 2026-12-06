@@ -64,7 +64,7 @@ struct ContentView: View {
             }
             .onAppear {
                 if store.webView.url == nil {
-                    store.load(GrokShareURL.home)
+                    store.load(GrokURL.home)
                 }
             }
     }

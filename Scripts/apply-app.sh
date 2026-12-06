@@ -1,5 +1,5 @@
 #!/bin/bash
-# Canonical replace/unlock for GrokShare.app.
+# Canonical replace/unlock for Grok.app.
 # Usage: apply-app.sh <source.app> <dest.app> [--open]
 set -euo pipefail
 

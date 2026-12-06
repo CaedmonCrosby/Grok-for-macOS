@@ -50,8 +50,8 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild \
-            -project GrokShare.xcodeproj \
-            -scheme GrokShare \
+            -project Grok.xcodeproj \
+            -scheme Grok \
             -configuration Release \
             -derivedDataPath DerivedData \
             -destination 'platform=macOS' \
@@ -67,7 +67,7 @@ jobs:
         id: app
         run: |
           set -euo pipefail
-          APP="$(find DerivedData -type d -name 'GrokShare.app' | head -n 1)"
+          APP="$(find DerivedData -type d -name 'Grok.app' | head -n 1)"
           echo "path=$APP" >> "$GITHUB_OUTPUT"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
           test -f "$APP/Contents/Resources/apply-app.sh"
@@ -83,34 +83,34 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GrokShare-macOS
+          name: Grok for macOS
           path: |
-            dist/GrokShare-macOS.dmg
-            dist/GrokShare.app.zip
+            dist/Grok-for-macOS.dmg
+            dist/Grok.app.zip
 
       - name: Publish GitHub Release
         if: steps.ver.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
-          name: GrokShare ${{ steps.ver.outputs.tag }}
+          name: Grok for macOS ${{ steps.ver.outputs.tag }}
           draft: false
           make_latest: true
           generate_release_notes: true
           files: |
-            dist/GrokShare-macOS.dmg
-            dist/GrokShare.app.zip
+            dist/Grok-for-macOS.dmg
+            dist/Grok.app.zip
           body: |
             ## Download this
-            **[GrokShare-macOS.dmg](https://github.com/CaedmonCrosby/GrokShare/releases/download/${{ steps.ver.outputs.tag }}/GrokShare-macOS.dmg)**
+            **[Grok for macOS](https://github.com/CaedmonCrosby/Grok-for-macOS/releases/download/${{ steps.ver.outputs.tag }}/Grok-for-macOS.dmg)**
 
             ## Install
             1. Open the file you downloaded
-            2. Double-click **Install GrokShare**
+            2. Double-click **Install Grok for macOS**
             3. If the Mac asks, click **Open**
-            4. GrokShare installs, opens, and appears on your Dock
+            4. Grok for macOS installs, opens, and appears on your Dock
 
-            Installed copies check GitHub for newer releases (`GrokShare.app.zip`) and can update themselves.
+            Installed copies check GitHub for newer releases (`Grok.app.zip`) and can update themselves.
 
             (No Apple Developer fee. The Mac may ask once the first time.)
         env:

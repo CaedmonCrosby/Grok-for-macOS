@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct GrokShareApp: App {
+struct GrokApp: App {
     @StateObject private var model = AppModel()
 
     init() {

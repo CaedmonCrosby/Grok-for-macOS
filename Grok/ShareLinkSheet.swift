@@ -43,7 +43,7 @@ struct ShareLinkSheet: View {
     }
 
     private func submit() {
-        guard let url = GrokShareURL.parse(text) else {
+        guard let url = GrokURL.parse(text) else {
             errorMessage = "Enter a valid Grok share link (grok.com/share/…, grok.x.ai/share/…, or share.x.ai/…)."
             return
         }

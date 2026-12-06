@@ -4,10 +4,10 @@ set -euo pipefail
 
 STAGE="${1:?Usage: $0 /path/to/staged-folder /path/to/out.dmg}"
 DMG="${2:?Usage: $0 /path/to/staged-folder /path/to/out.dmg}"
-VOL="GrokShare"
+VOL="Grok for macOS"
 WORKDIR="$(mktemp -d)"
 TMP_DMG="$WORKDIR/pack.dmg"
-MOUNT="/Volumes/GrokShare-$$"
+MOUNT="/Volumes/Grok-$$"
 
 cleanup() {
   if [[ -d "$MOUNT" ]] && mount | grep -q "$MOUNT"; then
@@ -29,16 +29,16 @@ hdiutil create -size "${SIZE_MB}m" -fs HFS+ -volname "$VOL" "$TMP_DMG" >/dev/nul
 hdiutil attach -readwrite -noverify -noautoopen -mountpoint "$MOUNT" "$TMP_DMG" >/dev/null
 
 ditto "$STAGE" "$MOUNT/"
-chmod +x "$MOUNT/Install GrokShare.command"
+chmod +x "$MOUNT/Install Grok for macOS.command"
 chflags hidden "$MOUNT/App" || true
 /usr/bin/xattr -cr "$MOUNT" || true
 
-ICON_PNG="$(cd "$(dirname "$0")/.." && pwd)/GrokShare/Resources/GrokAppIcon.png"
+ICON_PNG="$(cd "$(dirname "$0")/.." && pwd)/Grok/Resources/GrokAppIcon.png"
 if [[ -f "$ICON_PNG" ]]; then
   osascript <<EOF || true
 use framework "AppKit"
 set image to current application's NSImage's alloc()'s initWithContentsOfFile:"${ICON_PNG}"
-current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:"${MOUNT}/Install GrokShare.command" options:0
+current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:"${MOUNT}/Install Grok for macOS.command" options:0
 EOF
 fi
 
@@ -57,9 +57,9 @@ tell application "Finder"
     try
       set background picture of theView to file ".background:background.png"
     end try
-    set position of item "Install GrokShare.command" to {400, 300}
+    set position of item "Install Grok for macOS.command" to {400, 300}
     try
-      set extension hidden of item "Install GrokShare.command" to true
+      set extension hidden of item "Install Grok for macOS.command" to true
     end try
     update without registering applications
     delay 1
