@@ -1,56 +1,40 @@
 # GrokShare
 
-Open-source macOS client for [Grok](https://grok.com) using Apple’s native **WKWebView**.
+Open-source desktop client for [Grok](https://grok.com). grok.com runs in Chromium (Electron), which is what makes sign-in and the site work. An earlier WKWebView build could not.
 
 ## Features
 
-- Loads `https://grok.com` in a native WebKit view
-- **Control+K** opens a sheet to paste a Grok conversation share link
+- Loads `https://grok.com`
+- **Control+K** opens a window to paste a Grok conversation share link
 - Accepts `grok.com/share/…`, `grok.x.ai/share/…`, and legacy `share.x.ai/…` URLs
-- Back / Forward / Reload toolbar
+- Back / Forward / Reload
 - App icon matched to the Grok iOS mark (black-hole “G” with slash)
-- Checks GitHub Releases on launch and can update itself from `GrokShare.app.zip`
-
-## Requirements
-
-- macOS 14 Sonoma or later
-- Xcode 15 or later
+- Checks GitHub Releases on launch and can open the download page for a newer version
 
 ## Download
 
-1. Open **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)** and download **GrokShare-macOS.dmg**
-2. Open that file
-3. Double-click **Install GrokShare**
-4. If the Mac asks, click **Open**
+**[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)**
 
-GrokShare installs into Applications, opens, and adds itself to the Dock. Next time, click it on the Dock.
+Mac: open the `.dmg`, drag **GrokShare** to Applications, then open it. If the Mac asks the first time, right-click GrokShare and choose **Open**.
+
+Windows: run `GrokShare-Setup-….exe`.
 
 Press **Control+K** to paste a Grok share link. If a share link is already copied, it is filled in for you.
 
-After install, GrokShare checks GitHub Releases on launch. If a newer build exists, it asks to update, then replaces itself and reopens.
+New public releases are published when you **tag** a version or run the **Release desktop app** workflow manually. Pushes to `main` still build, but do not bump “latest” automatically.
 
-New public releases are published when you **tag** a version or run the **Release macOS app** workflow manually. Pushes to `main` still build and upload artifacts for checking, but do not bump “latest” automatically.
-
-The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question.
+The download is not notarized (no Apple fee).
 
 ## Build
 
 ```bash
 git clone https://github.com/CaedmonCrosby/GrokShare.git
-cd GrokShare
-open GrokShare.xcodeproj
+cd GrokShare/desktop
+npm install
+npm start
 ```
 
-In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
-
-### Build the downloadables yourself (on a Mac)
-
-```bash
-xcodebuild -project GrokShare.xcodeproj -scheme GrokShare -configuration Release \
-  -derivedDataPath DerivedData CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=NO build
-chmod +x Scripts/*.command Scripts/*.sh
-Scripts/package-release.sh "$(find DerivedData -type d -name GrokShare.app | head -n 1)"
-```
+Packaging (Mac universal disk image, or the Windows setup) is `npm run dist:mac` or `npm run dist:win` inside `desktop/`.
 
 ## Open a share link
 
@@ -58,7 +42,7 @@ Scripts/package-release.sh "$(find DerivedData -type d -name GrokShare.app | hea
 2. Paste a link such as `https://grok.com/share/…`
 3. Click **Open**
 
-Invalid links stay in the sheet with a short error; the web view is unchanged.
+Invalid links stay in the window with a short error.
 
 ## License
 

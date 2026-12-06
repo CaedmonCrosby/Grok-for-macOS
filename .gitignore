@@ -1,5 +1,5 @@
 # Xcode
-build/
+/build/
 DerivedData/
 *.xcuserstate
 *.xcuserdata/
@@ -30,7 +30,7 @@ dist/
 DerivedData/
 
 
-# Node (icon rasterize only)
+# Node. Root package.json is local icon tooling and stays untracked.
 node_modules/
-package.json
-package-lock.json
+/package.json
+/package-lock.json
