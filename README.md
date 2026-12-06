@@ -1,5 +1,13 @@
 # GrokShare
 
+## Download the Mac app
+
+**[Download GrokShare-macOS.dmg](https://github.com/CaedmonCrosby/GrokShare/releases/latest/download/GrokShare-macOS.dmg)**
+
+Click that link. That is the app. The green **Code** button is only the source code, not the app.
+
+Then open the file, double-click **Install GrokShare**, and if the Mac asks, click **Open**.
+
 Open-source macOS client for [Grok](https://grok.com) using Apple’s native **WKWebView**.
 
 ## Features
@@ -15,13 +23,6 @@ Open-source macOS client for [Grok](https://grok.com) using Apple’s native **W
 
 - macOS 14 Sonoma or later
 - Xcode 15 or later
-
-## Download
-
-1. Open **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)** and download **GrokShare-macOS.dmg**
-2. Open that file
-3. Double-click **Install GrokShare**
-4. If the Mac asks, click **Open**
 
 GrokShare installs into Applications, opens, and adds itself to the Dock. Next time, click it on the Dock.
 
