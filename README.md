@@ -25,33 +25,31 @@ open GrokShare.xcodeproj
 
 In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 
-## Download / install (no Apple Developer fee)
+## Download (macOS .app / .dmg)
 
-macOS locks downloaded apps before they can start. So we ship an installer that unlocks **and opens** GrokShare in one go.
+Get the latest build from **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)**:
 
-**Users:** unzip → double-click **Install GrokShare.command**  
-(If macOS warns, right-click it → **Open** once.)
+- **GrokShare-macOS.dmg** — recommended
+- **GrokShare.app.zip** — just the app
+- **GrokShare-macOS.zip** — app + installer scripts
 
-If you cloned the repo and see “do not have appropriate access privileges,” run this once in Terminal from the project folder:
+### First open
+1. Open the DMG (or unzip).
+2. Double-click **Install GrokShare.command**.
+3. If macOS warns, right-click → **Open** → **Open**.
+
+That copies GrokShare into Applications, unlocks it, and opens it.
+
+Builds are produced automatically by GitHub Actions (unsigned; no Apple Developer fee). Fully silent open still needs notarization ($99/year).
+
+### Build the downloadables yourself (on a Mac)
 
 ```bash
-chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
+xcodebuild -project GrokShare.xcodeproj -scheme GrokShare -configuration Release \
+  -derivedDataPath DerivedData CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=NO build
+chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall Scripts/make-dmg.sh
+Scripts/package-release.sh "$(find DerivedData -type d -name GrokShare.app | head -n 1)"
 ```
-
-That script:
-1. Copies the app into **Applications**
-2. Clears the lock
-3. Opens GrokShare automatically
-
-Optional: on a Mac you can also build a real installer package that does the same at the end of Setup:
-
-```bash
-chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
-Scripts/package-release.sh /path/to/GrokShare.app   # zip with Install GrokShare.command
-Scripts/build-pkg.sh /path/to/GrokShare.app         # dist/GrokShare.pkg (auto-opens after install)
-```
-
-Fully silent with no warnings still needs Apple notarization ($99/year).
 
 ## Open a share link
 

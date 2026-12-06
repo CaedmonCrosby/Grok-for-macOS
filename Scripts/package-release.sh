@@ -8,6 +8,8 @@ APP="${1:-}"
 OUT_DIR="$ROOT/dist"
 STAGE="$OUT_DIR/GrokShare"
 ZIP="$OUT_DIR/GrokShare-macOS.zip"
+DMG="$OUT_DIR/GrokShare-macOS.dmg"
+APP_ZIP="$OUT_DIR/GrokShare.app.zip"
 
 if [[ -z "$APP" ]]; then
   for candidate in \
@@ -43,11 +45,21 @@ chmod +x "$STAGE/Install GrokShare.command"
 /usr/bin/xattr -cr "$STAGE" 2>/dev/null || true
 
 mkdir -p "$OUT_DIR"
-rm -f "$ZIP"
+rm -f "$ZIP" "$DMG" "$APP_ZIP"
+
+# Standalone .app zip (Finder-friendly)
+ditto -c -k --sequesterRsrc --keepParent "$STAGE/GrokShare.app" "$APP_ZIP"
+
+# Folder zip with installer
 (
   cd "$OUT_DIR"
   ditto -c -k --sequesterRsrc --keepParent GrokShare "GrokShare-macOS.zip"
 )
 
+# DMG with app + installer
+"$ROOT/Scripts/make-dmg.sh" "$STAGE" "$DMG"
+
+echo "Created $APP_ZIP"
 echo "Created $ZIP"
-echo "Users should unzip, then double-click \"Install GrokShare.command\"."
+echo "Created $DMG"
+echo "Users: open the DMG, then double-click \"Install GrokShare.command\"."

@@ -1,0 +1,82 @@
+name: Release macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Build Release app (ad-hoc sign)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project GrokShare.xcodeproj \
+            -scheme GrokShare \
+            -configuration Release \
+            -derivedDataPath DerivedData \
+            -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ENABLE_HARDENED_RUNTIME=NO \
+            build
+
+      - name: Locate built app
+        id: app
+        run: |
+          set -euo pipefail
+          APP="$(find DerivedData -type d -name 'GrokShare.app' | head -n 1)"
+          echo "path=$APP" >> "$GITHUB_OUTPUT"
+          ls -la "$APP"
+
+      - name: Package zip + dmg
+        run: |
+          set -euo pipefail
+          chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
+          Scripts/package-release.sh "${{ steps.app.outputs.path }}"
+          ls -la dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GrokShare-macOS
+          path: |
+            dist/GrokShare.app.zip
+            dist/GrokShare-macOS.zip
+            dist/GrokShare-macOS.dmg
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          name: GrokShare ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          draft: false
+          generate_release_notes: true
+          files: |
+            dist/GrokShare.app.zip
+            dist/GrokShare-macOS.zip
+            dist/GrokShare-macOS.dmg
+          body: |
+            Download **GrokShare-macOS.dmg** (recommended) or **GrokShare.app.zip**.
+
+            ### First open
+            1. Open the DMG (or unzip).
+            2. Double-click **Install GrokShare.command**.
+            3. If macOS warns, right-click → **Open** → **Open**.
+
+            Unsigned build (no Apple Developer fee). Gatekeeper may warn once.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
