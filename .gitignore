@@ -22,3 +22,10 @@ xcuserdata/
 *.swp
 *~
 .idea/
+
+# Accidental local extract of release zip
+GrokShare-1/
+GrokShare-*/
+dist/
+DerivedData/
+
