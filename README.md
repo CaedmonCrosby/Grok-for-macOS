@@ -25,23 +25,27 @@ open GrokShare.xcodeproj
 
 In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 
-## Download / first open (no Apple Developer fee)
+## Download / install (no Apple Developer fee)
 
-Gatekeeper blocks an app **before** it starts, so GrokShare cannot unblock itself on first launch. Releases should include **Open GrokShare.command**, which runs in Terminal and:
+macOS locks downloaded apps before they can start. So we ship an installer that unlocks **and opens** GrokShare in one go.
 
-1. Clears the download quarantine (`xattr -cr`) on `GrokShare.app`
-2. Opens the app
+**Users:** unzip → double-click **Install GrokShare.command**  
+(If macOS warns, right-click it → **Open** once.)
 
-**Users:** unzip the release → double-click **Open GrokShare.command** → if macOS warns about the script, right-click it → **Open** once.
+That script:
+1. Copies the app into **Applications**
+2. Clears the lock
+3. Opens GrokShare automatically
 
-To package after a Release build on a Mac:
+Optional: on a Mac you can also build a real installer package that does the same at the end of Setup:
 
 ```bash
-chmod +x Scripts/*.command Scripts/*.sh
-Scripts/package-release.sh /path/to/GrokShare.app
+chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
+Scripts/package-release.sh /path/to/GrokShare.app   # zip with Install GrokShare.command
+Scripts/build-pkg.sh /path/to/GrokShare.app         # dist/GrokShare.pkg (auto-opens after install)
 ```
 
-That writes `dist/GrokShare-macOS.zip` with the app and opener. Fully silent installs still need Apple notarization ($99/year).
+Fully silent with no warnings still needs Apple notarization ($99/year).
 
 ## Open a share link
 

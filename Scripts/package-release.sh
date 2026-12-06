@@ -32,11 +32,12 @@ mkdir -p "$STAGE"
 ditto "$APP" "$STAGE/GrokShare.app"
 mkdir -p "$STAGE/Scripts"
 cp "$ROOT/Scripts/Open-GrokShare.command" "$STAGE/Scripts/Open-GrokShare.command"
-chmod +x "$STAGE/Scripts/Open-GrokShare.command"
+cp "$ROOT/Scripts/Install-GrokShare.command" "$STAGE/Scripts/Install-GrokShare.command"
+chmod +x "$STAGE/Scripts/Open-GrokShare.command" "$STAGE/Scripts/Install-GrokShare.command"
 
-# Drop a top-level alias-style opener for discoverability
-cp "$STAGE/Scripts/Open-GrokShare.command" "$STAGE/Open GrokShare.command"
-chmod +x "$STAGE/Open GrokShare.command"
+# Top-level: one-click install (copy + unlock + open)
+cp "$STAGE/Scripts/Install-GrokShare.command" "$STAGE/Install GrokShare.command"
+chmod +x "$STAGE/Install GrokShare.command"
 
 # Clear quarantine on the staged bundle before zipping when packaging locally
 /usr/bin/xattr -cr "$STAGE" 2>/dev/null || true
@@ -49,4 +50,4 @@ rm -f "$ZIP"
 )
 
 echo "Created $ZIP"
-echo "Users should unzip, then double-click \"Open GrokShare.command\"."
+echo "Users should unzip, then double-click \"Install GrokShare.command\"."
