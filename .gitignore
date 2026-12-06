@@ -29,3 +29,8 @@ GrokShare-*/
 dist/
 DerivedData/
 
+
+# Node (icon rasterize only)
+node_modules/
+package.json
+package-lock.json
