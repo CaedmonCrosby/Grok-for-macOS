@@ -2,6 +2,10 @@ import SwiftUI
 
 @main
 struct GrokShareApp: App {
+    init() {
+        QuarantineCleanup.clearIfNeeded()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

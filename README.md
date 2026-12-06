@@ -25,6 +25,24 @@ open GrokShare.xcodeproj
 
 In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 
+## Download / first open (no Apple Developer fee)
+
+Gatekeeper blocks an app **before** it starts, so GrokShare cannot unblock itself on first launch. Releases should include **Open GrokShare.command**, which runs in Terminal and:
+
+1. Clears the download quarantine (`xattr -cr`) on `GrokShare.app`
+2. Opens the app
+
+**Users:** unzip the release → double-click **Open GrokShare.command** → if macOS warns about the script, right-click it → **Open** once.
+
+To package after a Release build on a Mac:
+
+```bash
+chmod +x Scripts/*.command Scripts/*.sh
+Scripts/package-release.sh /path/to/GrokShare.app
+```
+
+That writes `dist/GrokShare-macOS.zip` with the app and opener. Fully silent installs still need Apple notarization ($99/year).
+
 ## Open a share link
 
 1. Press **Ctrl+K** (or choose **Share → Open Share Link…**)
