@@ -13,11 +13,14 @@ cleanup() {
   if [[ -d "$MOUNT" ]] && mount | grep -q "$MOUNT"; then
     hdiutil detach "$MOUNT" >/dev/null 2>&1 || hdiutil detach -force "$MOUNT" >/dev/null 2>&1 || true
   fi
+  sudo rmdir "$MOUNT" >/dev/null 2>&1 || true
   rm -rf "$WORKDIR"
 }
 trap cleanup EXIT
 
-mkdir -p "$MOUNT"
+# /Volumes is root-only on the build machine.
+sudo mkdir -p "$MOUNT"
+sudo chown "$(id -u):$(id -g)" "$MOUNT"
 SIZE_KB=$(du -sk "$STAGE" | awk '{print $1}')
 SIZE_MB=$(( (SIZE_KB / 1024) + 80 ))
 
@@ -71,7 +74,7 @@ sync
 sleep 2
 
 hdiutil detach "$MOUNT" >/dev/null
-rmdir "$MOUNT" >/dev/null 2>&1 || true
+sudo rmdir "$MOUNT" >/dev/null 2>&1 || true
 trap - EXIT
 hdiutil convert "$TMP_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
 rm -rf "$WORKDIR"
