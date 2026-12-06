@@ -45,7 +45,7 @@ jobs:
       - name: Package zip + dmg
         run: |
           set -euo pipefail
-          chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
+          chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall Scripts/StartHereApp/install
           Scripts/package-release.sh "${{ steps.app.outputs.path }}"
           ls -la dist
 
@@ -70,13 +70,18 @@ jobs:
             dist/GrokShare-macOS.zip
             dist/GrokShare-macOS.dmg
           body: |
-            Download **GrokShare-macOS.dmg** (recommended) or **GrokShare.app.zip**.
+            ## Download this one
+            **[GrokShare-macOS.dmg](https://github.com/CaedmonCrosby/GrokShare/releases/download/${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}/GrokShare-macOS.dmg)**
 
-            ### First open
-            1. Open the DMG (or unzip).
-            2. Double-click **Install GrokShare.command**.
-            3. If macOS warns, right-click → **Open** → **Open**.
+            ## Install (super simple)
+            1. Open the **.dmg**
+            2. Double-click **1. START HERE - Install GrokShare**
+            3. If a warning appears: **right-click** that same icon → **Open** → **Open**
+            4. Done — GrokShare installs and opens by itself
 
-            Unsigned build (no Apple Developer fee). Gatekeeper may warn once.
+            Read **READ ME FIRST.txt** inside the DMG if you get stuck.
+
+            (Unsigned build — no Apple Developer fee. One warning on first open is normal.)
+
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

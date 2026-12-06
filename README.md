@@ -25,22 +25,18 @@ open GrokShare.xcodeproj
 
 In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 
-## Download (macOS .app / .dmg)
+## Download (easiest)
 
-Get the latest build from **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)**:
+1. Go to **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)**
+2. Download **GrokShare-macOS.dmg**
+3. Open the DMG
+4. Double-click **1. START HERE - Install GrokShare**
+5. If macOS warns you: **right-click** that same icon → **Open** → **Open**
+6. Done — it installs and opens by itself
 
-- **GrokShare-macOS.dmg** — recommended
-- **GrokShare.app.zip** — just the app
-- **GrokShare-macOS.zip** — app + installer scripts
+There is also a **READ ME FIRST.txt** inside the DMG with the same steps.
 
-### First open
-1. Open the DMG (or unzip).
-2. Double-click **Install GrokShare.command**.
-3. If macOS warns, right-click → **Open** → **Open**.
-
-That copies GrokShare into Applications, unlocks it, and opens it.
-
-Builds are produced automatically by GitHub Actions (unsigned; no Apple Developer fee). Fully silent open still needs notarization ($99/year).
+Builds are unsigned (no Apple fee). Fully silent open still needs notarization ($99/year).
 
 ### Build the downloadables yourself (on a Mac)
 
