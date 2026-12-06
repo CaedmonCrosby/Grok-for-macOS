@@ -32,7 +32,7 @@ In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 3. Double-click **Install GrokShare**
 4. If the Mac asks, click **Open**
 
-GrokShare installs into Applications and opens. Next time, open it from Applications.
+GrokShare installs into Applications, opens, and adds itself to the Dock. Next time, click it on the Dock.
 
 Press **Control+K** to paste a Grok share link. If a share link is already copied, it is filled in for you.
 

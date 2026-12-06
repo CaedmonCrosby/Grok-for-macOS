@@ -1,6 +1,6 @@
 #!/bin/bash
 # Double-click installer. Terminal (signed by Apple) runs this, then this
-# unlocks GrokShare and opens it. Dialogs only — no commands to type.
+# unlocks GrokShare, opens it, and pins it to the Dock. Dialogs only.
 LOG="${HOME}/Library/Logs/GrokShare-install.log"
 mkdir -p "$(dirname "$LOG")"
 exec >>"$LOG" 2>&1
@@ -59,6 +59,7 @@ if ! /usr/bin/codesign -dv "$DEST" >/dev/null 2>&1; then
   /usr/bin/codesign --force --deep --sign - "$DEST" || true
 fi
 
+# Unlock + open first. After this, Dock clicks just launch the app.
 if ! /usr/bin/open "$DEST"; then
   fail "GrokShare is installed, but the Mac still blocked it.
 
@@ -68,10 +69,43 @@ Scroll down and click Open Anyway.
 Then click Open."
 fi
 
-osascript <<'EOF'
-display dialog "GrokShare is installed and open.
+# Pin to Dock after a successful open (skip if already there).
+add_to_dock() {
+  local app_path="$1"
+  local url="file://${app_path}/"
+  local plist="${HOME}/Library/Preferences/com.apple.dock.plist"
 
-Next time, open GrokShare from Applications.
+  if [[ -f "$plist" ]] && /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -q "GrokShare.app"; then
+    echo "Dock already has GrokShare"
+    return 0
+  fi
+
+  /usr/bin/defaults write com.apple.dock persistent-apps -array-add "\
+<dict>\
+  <key>tile-data</key>\
+  <dict>\
+    <key>file-data</key>\
+    <dict>\
+      <key>_CFURLString</key>\
+      <string>${url}</string>\
+      <key>_CFURLStringType</key>\
+      <integer>15</integer>\
+    </dict>\
+  </dict>\
+  <key>tile-type</key>\
+  <string>file-tile</string>\
+</dict>"
+
+  /usr/bin/killall Dock >/dev/null 2>&1 || true
+  echo "Added GrokShare to Dock"
+}
+
+add_to_dock "$DEST" || true
+
+osascript <<'EOF'
+display dialog "GrokShare is installed, open, and on your Dock.
+
+Next time, click GrokShare on the Dock.
 
 To open a shared chat, press Control+K and paste the link." buttons {"OK"} default button 1 with title "GrokShare"
 EOF
