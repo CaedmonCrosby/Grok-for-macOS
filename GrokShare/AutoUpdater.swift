@@ -5,6 +5,8 @@ import Foundation
 enum AutoUpdater {
     private static let repoAPI = URL(string: "https://api.github.com/repos/CaedmonCrosby/GrokShare/releases/latest")!
     private static let userAgent = "GrokShare-Updater"
+    private static let lastCheckKey = "AutoUpdater.lastCheck"
+    private static let checkInterval: TimeInterval = 7 * 24 * 60 * 60
 
     static func checkSoonAfterLaunch() {
         Task {
@@ -15,6 +17,13 @@ enum AutoUpdater {
 
     @MainActor
     private static func checkAndOfferUpdate() async {
+        let defaults = UserDefaults.standard
+        if let lastCheck = defaults.object(forKey: lastCheckKey) as? Date,
+           Date().timeIntervalSince(lastCheck) < checkInterval {
+            return
+        }
+        defaults.set(Date(), forKey: lastCheckKey)
+
         guard let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
             return
         }
