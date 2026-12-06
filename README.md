@@ -2,7 +2,7 @@
 
 ## Download the Mac app
 
-**[Download Grok for macOS](https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest/download/Grok-for-macOS.dmg)**
+**[Download Grok for macOS](https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest)**
 
 Click that link. That is the app. The green **Code** button is only the source code, not the app.
 
