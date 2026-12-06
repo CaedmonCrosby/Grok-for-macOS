@@ -1,10 +1,8 @@
-import AppKit
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject private var model: AppModel
     @StateObject private var store = WebViewStore()
-    @State private var showShareSheet = false
-    @State private var shareLinkText = ""
 
     var body: some View {
         WebView(store: store)
@@ -38,7 +36,7 @@ struct ContentView: View {
 
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        openShareSheet()
+                        model.openShareSheet()
                     } label: {
                         Label("Paste Share Link", systemImage: "link.badge.plus")
                     }
@@ -52,15 +50,15 @@ struct ContentView: View {
                         .padding(8)
                 }
             }
-            .sheet(isPresented: $showShareSheet) {
+            .sheet(isPresented: $model.showShareSheet) {
                 ShareLinkSheet(
-                    text: $shareLinkText,
+                    text: $model.shareLinkText,
                     onOpen: { url in
-                        showShareSheet = false
+                        model.showShareSheet = false
                         store.load(url)
                     },
                     onCancel: {
-                        showShareSheet = false
+                        model.showShareSheet = false
                     }
                 )
             }
@@ -69,18 +67,5 @@ struct ContentView: View {
                     store.load(GrokShareURL.home)
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .openGrokShareLink)) { _ in
-                openShareSheet()
-            }
-    }
-
-    private func openShareSheet() {
-        let clip = NSPasteboard.general.string(forType: .string) ?? ""
-        if GrokShareURL.parse(clip) != nil {
-            shareLinkText = clip.trimmingCharacters(in: .whitespacesAndNewlines)
-        } else {
-            shareLinkText = ""
-        }
-        showShareSheet = true
     }
 }

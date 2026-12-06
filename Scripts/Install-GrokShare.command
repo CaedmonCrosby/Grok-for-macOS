@@ -1,6 +1,5 @@
 #!/bin/bash
-# Double-click installer. Terminal (signed by Apple) runs this, then this
-# unlocks GrokShare, opens it, and pins it to the Dock. Dialogs only.
+# Double-click installer. Terminal runs this, then unlocks GrokShare, opens it, pins Dock.
 LOG="${HOME}/Library/Logs/GrokShare-install.log"
 mkdir -p "$(dirname "$LOG")"
 exec >>"$LOG" 2>&1
@@ -16,6 +15,12 @@ EOF
 }
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+APPLY="$HERE/apply-app.sh"
+if [[ ! -x "$APPLY" ]]; then
+  APPLY="$(cd "$HERE/.." && pwd)/Scripts/apply-app.sh"
+fi
+[[ -f "$APPLY" ]] || fail "Missing apply-app.sh next to the installer."
+
 SRC=""
 for candidate in \
   "$HERE/App/GrokShare.app" \
@@ -28,38 +33,19 @@ do
     break
   fi
 done
-
-if [[ -z "$SRC" ]]; then
-  fail "The GrokShare app was not next to this installer. Open the GrokShare disk image again and double-click Install GrokShare."
-fi
+[[ -n "$SRC" ]] || fail "The GrokShare app was not next to this installer. Open the GrokShare disk image again and double-click Install GrokShare."
 
 osascript -e 'display notification "Installing GrokShare…" with title "GrokShare"' >/dev/null 2>&1 || true
-
-# Quit an old copy so we can replace it.
 osascript -e 'tell application "GrokShare" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
-install_to() {
-  local dest="$1"
-  rm -rf "$dest"
-  /usr/bin/ditto "$SRC" "$dest" || return 1
-  /usr/bin/xattr -cr "$dest" || true
-  return 0
-}
-
 DEST="/Applications/GrokShare.app"
-if ! install_to "$DEST"; then
+if ! /bin/bash "$APPLY" "$SRC" "$DEST"; then
   mkdir -p "${HOME}/Applications"
   DEST="${HOME}/Applications/GrokShare.app"
-  install_to "$DEST" || fail "Could not copy GrokShare into Applications. Drag is not required — try again, or restart the Mac and double-click Install GrokShare once more."
+  /bin/bash "$APPLY" "$SRC" "$DEST" || fail "Could not copy GrokShare into Applications."
 fi
 
-# Ad-hoc signature keeps Apple Silicon from killing an unsigned app.
-if ! /usr/bin/codesign -dv "$DEST" >/dev/null 2>&1; then
-  /usr/bin/codesign --force --deep --sign - "$DEST" || true
-fi
-
-# Unlock + open first. After this, Dock clicks just launch the app.
 if ! /usr/bin/open "$DEST"; then
   fail "GrokShare is installed, but the Mac still blocked it.
 
@@ -69,17 +55,12 @@ Scroll down and click Open Anyway.
 Then click Open."
 fi
 
-# Pin to Dock after a successful open (skip if already there).
 add_to_dock() {
   local app_path="$1"
   local url="file://${app_path}/"
-  local plist="${HOME}/Library/Preferences/com.apple.dock.plist"
-
-  if [[ -f "$plist" ]] && /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -q "GrokShare.app"; then
-    echo "Dock already has GrokShare"
+  if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -q "GrokShare.app"; then
     return 0
   fi
-
   /usr/bin/defaults write com.apple.dock persistent-apps -array-add "\
 <dict>\
   <key>tile-data</key>\
@@ -95,9 +76,7 @@ add_to_dock() {
   <key>tile-type</key>\
   <string>file-tile</string>\
 </dict>"
-
   /usr/bin/killall Dock >/dev/null 2>&1 || true
-  echo "Added GrokShare to Dock"
 }
 
 add_to_dock "$DEST" || true

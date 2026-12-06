@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-final class WebViewStore: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
+final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
     let webView: WKWebView
 
     @Published var canGoBack = false
@@ -22,7 +22,6 @@ final class WebViewStore: NSObject, ObservableObject, WKNavigationDelegate, WKUI
         view.customUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
         self.webView = view
         super.init()
-        view.navigationDelegate = self
         view.uiDelegate = self
 
         observations = [
@@ -52,46 +51,27 @@ final class WebViewStore: NSObject, ObservableObject, WKNavigationDelegate, WKUI
         webView.load(URLRequest(url: url))
     }
 
-    func goBack() {
-        webView.goBack()
-    }
+    func goBack() { webView.goBack() }
+    func goForward() { webView.goForward() }
+    func reload() { webView.reload() }
 
-    func goForward() {
-        webView.goForward()
-    }
-
-    func reload() {
-        webView.reload()
-    }
-
+    /// Keep sign-in / target=_blank navigations in this window (no popups).
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
         for navigationAction: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        // Sign-in and share links often ask for a new window. Keep them in this one.
-        if navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == false {
-            webView.load(navigationAction.request)
+        if let url = navigationAction.request.url {
+            webView.load(URLRequest(url: url))
         }
         return nil
-    }
-
-    func webView(
-        _ webView: WKWebView,
-        decidePolicyFor navigationAction: WKNavigationAction,
-        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
-    ) {
-        decisionHandler(.allow)
     }
 }
 
 struct WebView: NSViewRepresentable {
     let store: WebViewStore
 
-    func makeNSView(context: Context) -> WKWebView {
-        store.webView
-    }
-
+    func makeNSView(context: Context) -> WKWebView { store.webView }
     func updateNSView(_ nsView: WKWebView, context: Context) {}
 }

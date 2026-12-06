@@ -13,8 +13,9 @@
 		A10000000000000000000004 /* ShareLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* ShareLinkSheet.swift */; };
 		A10000000000000000000005 /* GrokShareURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* GrokShareURL.swift */; };
 		A10000000000000000000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* Assets.xcassets */; };
-		A10000000000000000000007 /* QuarantineCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* QuarantineCleanup.swift */; };
 		A10000000000000000000008 /* AutoUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* AutoUpdater.swift */; };
+		A10000000000000000000009 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* AppModel.swift */; };
+		A1000000000000000000000A /* apply-app.sh in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* apply-app.sh */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,8 +25,9 @@
 		A20000000000000000000004 /* ShareLinkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareLinkSheet.swift; sourceTree = "<group>"; };
 		A20000000000000000000005 /* GrokShareURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokShareURL.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2000000000000000000000A /* QuarantineCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuarantineCleanup.swift; sourceTree = "<group>"; };
 		A2000000000000000000000B /* AutoUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoUpdater.swift; sourceTree = "<group>"; };
+		A2000000000000000000000C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A2000000000000000000000D /* apply-app.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "apply-app.sh"; path = "../Scripts/apply-app.sh"; sourceTree = "<group>"; };
 		A20000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20000000000000000000008 /* GrokShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GrokShare.entitlements; sourceTree = "<group>"; };
 		A20000000000000000000009 /* GrokShare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrokShare.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -54,12 +56,13 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000001 /* GrokShareApp.swift */,
+				A2000000000000000000000C /* AppModel.swift */,
 				A20000000000000000000002 /* ContentView.swift */,
 				A20000000000000000000003 /* WebView.swift */,
 				A20000000000000000000004 /* ShareLinkSheet.swift */,
 				A20000000000000000000005 /* GrokShareURL.swift */,
-				A2000000000000000000000A /* QuarantineCleanup.swift */,
 				A2000000000000000000000B /* AutoUpdater.swift */,
+				A2000000000000000000000D /* apply-app.sh */,
 				A20000000000000000000006 /* Assets.xcassets */,
 				A20000000000000000000007 /* Info.plist */,
 				A20000000000000000000008 /* GrokShare.entitlements */,
@@ -134,6 +137,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000006 /* Assets.xcassets in Resources */,
+				A1000000000000000000000A /* apply-app.sh in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -145,11 +149,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000001 /* GrokShareApp.swift in Sources */,
+				A10000000000000000000009 /* AppModel.swift in Sources */,
 				A10000000000000000000002 /* ContentView.swift in Sources */,
 				A10000000000000000000003 /* WebView.swift in Sources */,
 				A10000000000000000000004 /* ShareLinkSheet.swift in Sources */,
 				A10000000000000000000005 /* GrokShareURL.swift in Sources */,
-				A10000000000000000000007 /* QuarantineCleanup.swift in Sources */,
 				A10000000000000000000008 /* AutoUpdater.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
