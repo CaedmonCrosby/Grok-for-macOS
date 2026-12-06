@@ -59,4 +59,4 @@ Invalid links stay in the sheet with a short error; the web view is unchanged.
 
 MIT. See [LICENSE](LICENSE).
 
-Grok and the Grok logo are trademarks of their respective owners. This project is unofficial and not affiliated with xAI.
+Grok and the Grok logo are trademarks of their respective owners. This project is unofficial and not affiliated with SpaceXSI.
