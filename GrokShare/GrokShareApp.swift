@@ -5,6 +5,7 @@ import SwiftUI
 struct GrokShareApp: App {
     init() {
         QuarantineCleanup.clearIfNeeded()
+        AutoUpdater.checkSoonAfterLaunch()
         NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
             let key = event.charactersIgnoringModifiers?.lowercased()

@@ -36,7 +36,9 @@ GrokShare installs into Applications, opens, and adds itself to the Dock. Next t
 
 Press **Control+K** to paste a Grok share link. If a share link is already copied, it is filled in for you.
 
-The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question. A fully silent install needs Apple notarization.
+After install, GrokShare checks GitHub Releases on launch. If a newer build exists, it asks to update, then replaces itself and reopens. Pushing to `main` builds a new release automatically.
+
+The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question. A fully silent first install needs Apple notarization.
 
 ### Build the downloadables yourself (on a Mac)
 
