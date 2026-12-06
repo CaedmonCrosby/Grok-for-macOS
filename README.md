@@ -32,6 +32,12 @@ macOS locks downloaded apps before they can start. So we ship an installer that 
 **Users:** unzip → double-click **Install GrokShare.command**  
 (If macOS warns, right-click it → **Open** once.)
 
+If you cloned the repo and see “do not have appropriate access privileges,” run this once in Terminal from the project folder:
+
+```bash
+chmod +x Scripts/*.command Scripts/*.sh Scripts/pkg/postinstall
+```
+
 That script:
 1. Copies the app into **Applications**
 2. Clears the lock
