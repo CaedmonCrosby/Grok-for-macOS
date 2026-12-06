@@ -1,9 +1,19 @@
+import AppKit
 import SwiftUI
 
 @main
 struct GrokShareApp: App {
     init() {
         QuarantineCleanup.clearIfNeeded()
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            let key = event.charactersIgnoringModifiers?.lowercased()
+            if flags.contains(.control), !flags.contains(.command), key == "k" {
+                NotificationCenter.default.post(name: .openGrokShareLink, object: nil)
+                return nil
+            }
+            return event
+        }
     }
 
     var body: some Scene {
@@ -13,12 +23,10 @@ struct GrokShareApp: App {
         }
         .defaultSize(width: 1180, height: 780)
         .commands {
-            CommandGroup(replacing: .newItem) {}
-            CommandMenu("Share") {
+            CommandGroup(after: .newItem) {
                 Button("Open Share Link…") {
                     NotificationCenter.default.post(name: .openGrokShareLink, object: nil)
                 }
-                .keyboardShortcut("k", modifiers: .control)
             }
         }
     }

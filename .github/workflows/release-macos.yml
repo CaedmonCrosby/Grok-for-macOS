@@ -53,10 +53,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GrokShare-macOS
-          path: |
-            dist/GrokShare.app.zip
-            dist/GrokShare-macOS.zip
-            dist/GrokShare-macOS.dmg
+          path: dist/GrokShare-macOS.dmg
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -65,23 +62,20 @@ jobs:
           name: GrokShare ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
           draft: false
           generate_release_notes: true
-          files: |
-            dist/GrokShare.app.zip
-            dist/GrokShare-macOS.zip
-            dist/GrokShare-macOS.dmg
+          files: dist/GrokShare-macOS.dmg
           body: |
-            ## Download this one
+            ## Download this
             **[GrokShare-macOS.dmg](https://github.com/CaedmonCrosby/GrokShare/releases/download/${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}/GrokShare-macOS.dmg)**
 
-            ## Install (super simple)
-            1. Open the **.dmg**
-            2. Double-click **1. START HERE - Install GrokShare**
-            3. If a warning appears: **right-click** that same icon → **Open** → **Open**
-            4. Done — GrokShare installs and opens by itself
+            ## Install
+            1. Open the file you downloaded
+            2. Double-click **Install GrokShare**
+            3. If the Mac asks, click **Open**
+            4. GrokShare installs and opens
 
-            Read **READ ME FIRST.txt** inside the DMG if you get stuck.
+            To open a shared chat later, press **Control+K** and paste the link.
 
-            (Unsigned build — no Apple Developer fee. One warning on first open is normal.)
+            (No Apple Developer fee. The Mac may ask once the first time.)
 
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

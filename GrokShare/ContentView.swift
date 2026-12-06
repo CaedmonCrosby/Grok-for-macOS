@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ContentView: View {
@@ -39,10 +40,9 @@ struct ContentView: View {
                     Button {
                         openShareSheet()
                     } label: {
-                        Label("Open Share Link", systemImage: "link.badge.plus")
+                        Label("Paste Share Link", systemImage: "link.badge.plus")
                     }
-                    .help("Open Grok share link (Ctrl+K)")
-                    .keyboardShortcut("k", modifiers: .control)
+                    .help("Paste a Grok share link (Control+K)")
                 }
             }
             .overlay(alignment: .top) {
@@ -75,7 +75,12 @@ struct ContentView: View {
     }
 
     private func openShareSheet() {
-        shareLinkText = ""
+        let clip = NSPasteboard.general.string(forType: .string) ?? ""
+        if GrokShareURL.parse(clip) != nil {
+            shareLinkText = clip.trimmingCharacters(in: .whitespacesAndNewlines)
+        } else {
+            shareLinkText = ""
+        }
         showShareSheet = true
     }
 }

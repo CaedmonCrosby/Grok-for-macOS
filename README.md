@@ -4,7 +4,7 @@ Open-source macOS client for [Grok](https://grok.com) using Apple’s native **W
 
 ## Features
 
-- Loads `https://grok.com` in a sandboxed native WebKit view
+- Loads `https://grok.com` in a native WebKit view
 - **Ctrl+K** opens a sheet to paste a Grok conversation share link
 - Accepts `grok.com/share/…`, `grok.x.ai/share/…`, and legacy `share.x.ai/…` URLs
 - Back / Forward / Reload toolbar
@@ -25,18 +25,18 @@ open GrokShare.xcodeproj
 
 In Xcode, select the **GrokShare** scheme and press **Run** (⌘R).
 
-## Download (easiest)
+## Download
 
-1. Go to **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)**
-2. Download **GrokShare-macOS.dmg**
-3. Open the DMG
-4. Double-click **1. START HERE - Install GrokShare**
-5. If macOS warns you: **right-click** that same icon → **Open** → **Open**
-6. Done — it installs and opens by itself
+1. Open **[Releases](https://github.com/CaedmonCrosby/GrokShare/releases)** and download **GrokShare-macOS.dmg**
+2. Open that file
+3. Double-click **Install GrokShare**
+4. If the Mac asks, click **Open**
 
-There is also a **READ ME FIRST.txt** inside the DMG with the same steps.
+GrokShare installs into Applications and opens. Next time, open it from Applications.
 
-Builds are unsigned (no Apple fee). Fully silent open still needs notarization ($99/year).
+Press **Control+K** to paste a Grok share link. If a share link is already copied, it is filled in for you.
+
+The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question. A fully silent install needs Apple notarization.
 
 ### Build the downloadables yourself (on a Mac)
 
@@ -49,7 +49,7 @@ Scripts/package-release.sh "$(find DerivedData -type d -name GrokShare.app | hea
 
 ## Open a share link
 
-1. Press **Ctrl+K** (or choose **Share → Open Share Link…**)
+1. Press **Control+K** (or choose **File → Open Share Link…**)
 2. Paste a link such as `https://grok.com/share/…`
 3. Click **Open**
 
