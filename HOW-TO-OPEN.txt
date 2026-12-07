@@ -1,0 +1,56 @@
+How to open Grok for macOS
+==========================
+
+The Mac may say the app cannot be opened, with two buttons:
+Done    and    Move to Trash.
+
+Click Done. Do not click Move to Trash.
+
+You only do the steps below once. After that, open Grok for macOS from the Dock.
+
+
+1. Download the app
+
+   https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest/download/Grok-for-macOS.dmg
+
+   Leave that file in your Downloads folder. Do not rename it.
+
+
+2. Open Terminal
+
+   Click the magnifying glass at the top right of the screen.
+   Type:  Terminal
+   Press Return.
+   A window with a blinking cursor opens. That is Terminal.
+
+
+3. Copy this whole line
+
+   DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2>/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" >/dev/null 2>&1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/Install Grok for macOS.command"
+
+   Click inside Terminal.
+   Press Command+V to paste.
+   Press Return.
+
+
+4. Wait
+
+   The Mac installs Grok for macOS, opens it, and puts it on the Dock.
+   If a window asks you to confirm, click Open or OK.
+
+   You will not be asked for a password for this step.
+   Nothing you type in Terminal is shown as dots. If it looks still, it is working.
+
+
+5. Next time
+
+   Click Grok for macOS on the Dock.
+   Do not download it again.
+
+   To open a shared chat, press Control+K and paste the link.
+
+
+If Terminal says "Put Grok-for-macOS.dmg in Downloads first."
+
+   The file is not in Downloads, or it was renamed.
+   Download it again from the link in step 1, then paste the command again.

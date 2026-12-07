@@ -57,7 +57,10 @@ tell application "Finder"
     try
       set background picture of theView to file ".background:background.png"
     end try
-    set position of item "Install Grok for macOS.command" to {400, 300}
+    set position of item "Install Grok for macOS.command" to {280, 300}
+    try
+      set position of item "If the Mac blocks it.txt" to {560, 300}
+    end try
     try
       set extension hidden of item "Install Grok for macOS.command" to true
     end try

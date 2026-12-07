@@ -106,17 +106,15 @@ jobs:
 
             That link is the app. The green **Code** button on the repository page is only the source code.
 
-            ## Install
-            1. Open the file you downloaded
-            2. Double-click **Install Grok for macOS**
-            3. If you see **Done** and **Move to Trash**, click **Done** (not Move to Trash)
-            4. Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway**, then **Open**
-            5. Grok for macOS installs, opens, and appears on your Dock
+            ## If the Mac says Done and Move to Trash
+            Click **Done**. Then follow [HOW-TO-OPEN.txt](https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/HOW-TO-OPEN.txt). Paste the one command into Terminal. You do this once.
+
+            If the Mac does not warn you: open the file and double-click **Install Grok for macOS**.
 
             Press **Control+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
             Installed copies check GitHub for newer releases (`Grok.app.zip`) and can update themselves.
 
-            (No Apple Developer fee. Recent macOS shows Done / Move to Trash instead of Open; Open Anyway is the normal bypass.)
+            (No Apple Developer fee. If the Mac blocks the first open, use HOW-TO-OPEN.txt once.)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
