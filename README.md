@@ -6,7 +6,12 @@
 
 Click that link. That is the app. The green **Code** button is only the source code, not the app.
 
-Then open the file, double-click **Install Grok for macOS**, and if the Mac asks, click **Open**.
+1. Open the downloaded file
+2. Double-click **Install Grok for macOS**
+3. If you see **Done** and **Move to Trash**, click **Done** (not Move to Trash)
+4. Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway**, then **Open**
+
+That installs it, opens it, and puts it on the Dock. After Open Anyway once, next opens are normal.
 
 Open-source macOS client for [Grok](https://grok.com) using Apple’s native **WKWebView**.
 
@@ -36,7 +41,7 @@ Choose **Help → Send Feedback…** in the app to open an email draft to caedcr
 
 New public releases are published when you **tag** a version or run the **Release macOS app** workflow manually. Pushes to `main` still build and upload artifacts for checking, but do not bump “latest” automatically.
 
-The download is not notarized (no Apple fee). The one **Open** click the first time is the Mac's own question.
+The download is not notarized (no Apple fee). Recent macOS versions show **Done / Move to Trash** instead of Open; **Open Anyway** in Privacy & Security is the Mac’s own bypass.
 
 ## Build
 

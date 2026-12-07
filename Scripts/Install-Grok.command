@@ -46,13 +46,16 @@ if ! /bin/bash "$APPLY" "$SRC" "$DEST"; then
   /bin/bash "$APPLY" "$SRC" "$DEST" || fail "Could not copy Grok for macOS into Applications."
 fi
 
+# Prefer launching the cleared copy. If Gatekeeper still blocks, send the user
+# straight to Privacy & Security (macOS Sequoia: Done / Move to Trash → Open Anyway).
 if ! /usr/bin/open "$DEST"; then
+  /usr/bin/open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension" >/dev/null 2>&1 \
+    || /usr/bin/open "x-apple.systempreferences:com.apple.preference.security" >/dev/null 2>&1 \
+    || true
   fail "Grok for macOS is installed, but the Mac still blocked it.
 
-Open System Settings.
-Click Privacy & Security.
-Scroll down and click Open Anyway.
-Then click Open."
+Click Done if you see Done and Move to Trash (do not click Move to Trash).
+In Privacy & Security, scroll down, click Open Anyway, then Open."
 fi
 
 add_to_dock() {
