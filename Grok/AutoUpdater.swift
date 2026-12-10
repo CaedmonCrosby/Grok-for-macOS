@@ -17,16 +17,19 @@ enum AutoUpdater {
 
     @MainActor
     private static func checkAndOfferUpdate() async {
-        let defaults = UserDefaults.standard
-        if let lastCheck = defaults.object(forKey: lastCheckKey) as? Date,
-           Date().timeIntervalSince(lastCheck) < checkInterval {
-            return
-        }
-        defaults.set(Date(), forKey: lastCheckKey)
-
         guard let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
             return
         }
+
+        let defaults = UserDefaults.standard
+        let now = Date()
+        if !current.hasPrefix("0."),
+           let lastCheck = defaults.object(forKey: lastCheckKey) as? Date,
+           now.timeIntervalSince(lastCheck) < checkInterval {
+            return
+        }
+        defaults.set(now, forKey: lastCheckKey)
+
         guard let release = try? await fetchLatestRelease() else { return }
 
         let remote = release.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
