@@ -16,7 +16,6 @@ struct GrokApp: App {
             ContentView()
                 .environmentObject(model)
                 .frame(minWidth: 900, minHeight: 600)
-                .onAppear { model.installKeyMonitorIfNeeded() }
         }
         .defaultSize(width: 1180, height: 780)
         .commands {
@@ -24,6 +23,23 @@ struct GrokApp: App {
                 Button("Open Share Link…") {
                     model.openShareSheet()
                 }
+                .keyboardShortcut("k", modifiers: .control)
+            }
+            CommandMenu("Navigate") {
+                Button("Back") {
+                    model.webViewStore.goBack()
+                }
+                .keyboardShortcut(",", modifiers: [.command, .shift])
+
+                Button("Forward") {
+                    model.webViewStore.goForward()
+                }
+                .keyboardShortcut(".", modifiers: [.command, .shift])
+
+                Button("Reload") {
+                    model.webViewStore.reload()
+                }
+                .keyboardShortcut("r", modifiers: .command)
             }
             CommandGroup(after: .help) {
                 Button("Send Feedback…") {
