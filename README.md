@@ -49,7 +49,7 @@ open Grok.xcodeproj
 ```
 
 In Xcode, select the **Grok** scheme and press **Run** (⌘R).
-The macOS app icon size variants are generated during the build from one 1024×1024 source image.
+The macOS app icon sizes are generated from one 1024×1024 source image at `Grok/Resources/GrokAppIcon.png`. If you change that image, run `bash Scripts/generate-app-icon.sh` and include the regenerated asset-catalog images.
 
 ### Build the downloadables yourself (on a Mac)
 

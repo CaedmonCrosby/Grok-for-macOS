@@ -87,7 +87,6 @@
 			buildPhases = (
 				A60000000000000000000001 /* Sources */,
 				A30000000000000000000001 /* Frameworks */,
-				A60000000000000000000003 /* Generate App Icon Sizes */,
 				A60000000000000000000002 /* Resources */,
 			);
 			buildRules = (
@@ -143,35 +142,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		A60000000000000000000003 /* Generate App Icon Sizes */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/Scripts/generate-app-icon.sh",
-				"$(SRCROOT)/Grok/Resources/GrokAppIcon.png",
-			);
-			name = "Generate App Icon Sizes";
-			outputPaths = (
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-16.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-16@2x.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-32.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-32@2x.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-128.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-128@2x.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-256.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-256@2x.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-512.png",
-				"$(SRCROOT)/Grok/Assets.xcassets/AppIcon.appiconset/icon-512@2x.png",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/bash;
-			shellScript = "/bin/bash \"${SRCROOT}/Scripts/generate-app-icon.sh\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A60000000000000000000001 /* Sources */ = {

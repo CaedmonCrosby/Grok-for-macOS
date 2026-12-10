@@ -74,6 +74,7 @@ jobs:
           APP="$(find DerivedData -type d -name 'Grok.app' | head -n 1)"
           echo "path=$APP" >> "$GITHUB_OUTPUT"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
+          test -s "$APP/Contents/Resources/Assets.car"
           test -f "$APP/Contents/Resources/apply-app.sh"
           ls -la "$APP"
 
