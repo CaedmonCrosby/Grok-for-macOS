@@ -61,10 +61,10 @@ fi
 add_to_dock() {
   local app_path="$1"
   local url="file://${app_path}/"
-  if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -q "Grok.app"; then
+  if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -Fq "$app_path"; then
     return 0
   fi
-  /usr/bin/defaults write com.apple.dock persistent-apps -array-add "\
+  if ! /usr/bin/defaults write com.apple.dock persistent-apps -array-add "\
 <dict>\
   <key>tile-data</key>\
   <dict>\
@@ -78,19 +78,40 @@ add_to_dock() {
   </dict>\
   <key>tile-type</key>\
   <string>file-tile</string>\
-</dict>"
+</dict>"; then
+    echo "Could not add $app_path to the Dock preferences." >&2
+    return 1
+  fi
+
   /usr/bin/killall Dock >/dev/null 2>&1 || true
+  for attempt in {1..10}; do
+    if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -Fq "$app_path"; then
+      return 0
+    fi
+    sleep 0.3
+  done
+
+  echo "Grok was not found in the Dock after updating Dock preferences." >&2
+  return 1
 }
 
-add_to_dock "$DEST" || true
-
-osascript <<'EOF'
+if add_to_dock "$DEST"; then
+  osascript <<'EOF'
 display dialog "Grok for macOS is installed, open, and on your Dock.
 
 Next time, click Grok for macOS on the Dock.
 
 To open a shared chat, press Control+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF
+else
+  osascript <<'EOF'
+display dialog "Grok for macOS is installed and open, but macOS did not add it to your Dock.
+
+Open Applications and drag Grok.app onto the Dock to pin it.
+
+To open a shared chat, press Control+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
+EOF
+fi
 
 osascript <<'EOF' >/dev/null 2>&1 || true
 tell application "Terminal"
