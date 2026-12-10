@@ -1,0 +1,68 @@
+import Foundation
+
+@main
+enum CoreLogicTests {
+    static func main() {
+        testShareLinkParsing()
+        testVersionComparison()
+        testUpdateCheckPolicy()
+        print("Core logic tests passed.")
+    }
+
+    private static func testShareLinkParsing() {
+        expect(
+            GrokURL.parse("  https://grok.com/share/Conversation123#details  ")?.absoluteString
+                == "https://grok.com/share/Conversation123",
+            "HTTPS Grok share links should be normalized and lose fragments"
+        )
+        expect(
+            GrokURL.parse("grok.x.ai/share/Conversation123")?.host == "grok.x.ai",
+            "Grok subdomain share links should be accepted without a scheme"
+        )
+        expect(
+            GrokURL.parse("https://share.x.ai/Conversation123")?.host == "share.x.ai",
+            "Legacy share links should be accepted"
+        )
+        expect(GrokURL.parse("https://grok.com/") == nil, "Grok home is not a share link")
+        expect(GrokURL.parse("https://example.com/share/abc") == nil, "Unknown hosts must be rejected")
+        expect(GrokURL.parse("javascript:alert(1)") == nil, "Non-HTTP schemes must be rejected")
+        expect(GrokURL.parse("https://grok.com/share/") == nil, "Empty share slugs must be rejected")
+    }
+
+    private static func testVersionComparison() {
+        expect(VersionComparator.isNewer("0.1.10", than: "0.1.9"), "Patch versions should compare numerically")
+        expect(VersionComparator.isNewer("v0.2.0", than: "0.1.99"), "Leading v should be accepted")
+        expect(VersionComparator.isNewer("1.0", than: "0.9.9"), "Missing trailing components should count as zero")
+        expect(!VersionComparator.isNewer("0.1.2", than: "0.1.2"), "Equal versions are not newer")
+        expect(!VersionComparator.isNewer("0.1.1", than: "0.1.2"), "Older versions are not newer")
+        expect(!VersionComparator.isNewer("0.invalid.3", than: "0.1.2"), "Invalid version strings must not compare as newer")
+    }
+
+    private static func testUpdateCheckPolicy() {
+        let now = Date()
+        expect(
+            UpdateCheckPolicy.shouldCheckAutomatically(lastCheck: nil, now: now),
+            "The first automatic check should run"
+        )
+        expect(
+            !UpdateCheckPolicy.shouldCheckAutomatically(
+                lastCheck: now.addingTimeInterval(-UpdateCheckPolicy.interval + 1),
+                now: now
+            ),
+            "Automatic checks should wait until the full week has elapsed"
+        )
+        expect(
+            UpdateCheckPolicy.shouldCheckAutomatically(
+                lastCheck: now.addingTimeInterval(-UpdateCheckPolicy.interval),
+                now: now
+            ),
+            "Automatic checks should run when a full week has elapsed"
+        )
+    }
+
+    private static func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
+        guard condition() else {
+            fatalError(message)
+        }
+    }
+}

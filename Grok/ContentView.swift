@@ -8,6 +8,21 @@ struct ContentView: View {
         WebView(store: store)
             .ignoresSafeArea()
             .navigationTitle("Grok")
+            .overlay {
+                if let loadError = store.loadError {
+                    ContentUnavailableView {
+                        Label("Couldn't Load Grok", systemImage: "wifi.exclamationmark")
+                    } description: {
+                        Text(loadError)
+                    } actions: {
+                        Button("Try Again") {
+                            store.retry()
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.background)
+                }
+            }
             .overlay(alignment: .top) {
                 if store.isLoading {
                     ProgressView()

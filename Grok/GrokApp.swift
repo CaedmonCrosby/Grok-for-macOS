@@ -19,6 +19,13 @@ struct GrokApp: App {
         }
         .defaultSize(width: 1180, height: 780)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") {
+                    Task {
+                        await AutoUpdater.checkNow()
+                    }
+                }
+            }
             CommandGroup(after: .newItem) {
                 Button("Open Share Link…") {
                     model.openShareSheet()

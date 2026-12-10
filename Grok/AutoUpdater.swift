@@ -1,44 +1,87 @@
 import AppKit
 import Foundation
+import OSLog
 
 /// Checks GitHub Releases and replaces this app from Grok.app.zip.
 enum AutoUpdater {
     private static let repoAPI = URL(string: "https://api.github.com/repos/CaedmonCrosby/Grok-for-macOS/releases/latest")!
     private static let userAgent = "Grok-Updater"
     private static let lastCheckKey = "AutoUpdater.lastCheck"
-    private static let checkInterval: TimeInterval = 7 * 24 * 60 * 60
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "Grok",
+        category: "AutoUpdater"
+    )
 
     static func checkSoonAfterLaunch() {
         Task {
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            await checkAndOfferUpdate()
+            await checkAndOfferUpdate(isManual: false)
         }
     }
 
     @MainActor
-    private static func checkAndOfferUpdate() async {
+    static func checkNow() async {
+        await checkAndOfferUpdate(isManual: true)
+    }
+
+    @MainActor
+    private static func checkAndOfferUpdate(isManual: Bool) async {
         guard let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
+            let error = UpdateError.message("The installed app version could not be determined.")
+            if isManual {
+                await showCheckFailure(error)
+            } else {
+                logger.error("Automatic update check failed: \(error.localizedDescription, privacy: .public)")
+            }
             return
         }
 
         let defaults = UserDefaults.standard
         let now = Date()
-        if !current.hasPrefix("0."),
-           let lastCheck = defaults.object(forKey: lastCheckKey) as? Date,
-           now.timeIntervalSince(lastCheck) < checkInterval {
+        if !isManual,
+           !UpdateCheckPolicy.shouldCheckAutomatically(
+                lastCheck: defaults.object(forKey: lastCheckKey) as? Date,
+                now: now
+           ) {
+            return
+        }
+
+        let release: GitHubRelease
+        do {
+            release = try await fetchLatestRelease()
+        } catch {
+            logger.error("Update check failed: \(error.localizedDescription, privacy: .public)")
+            if isManual {
+                await showCheckFailure(error)
+            }
             return
         }
         defaults.set(now, forKey: lastCheckKey)
 
-        guard let release = try? await fetchLatestRelease() else { return }
-
         let remote = release.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
-        guard isNewer(remote, than: current) else { return }
-        guard let asset = release.assets.first(where: { $0.name == "Grok.app.zip" }) else { return }
+        guard VersionComparator.isNewer(remote, than: current) else {
+            if isManual {
+                let alert = NSAlert()
+                alert.messageText = "No Update Available"
+                alert.informativeText = "Installed version: \(current)\nLatest release: \(remote)"
+                alert.alertStyle = .informational
+                alert.addButton(withTitle: "OK")
+                alert.runModal()
+            }
+            return
+        }
+        guard let asset = release.assets.first(where: { $0.name == "Grok.app.zip" }) else {
+            let error = UpdateError.message("The latest release does not include the Grok.app.zip update.")
+            logger.error("Update check failed: \(error.localizedDescription, privacy: .public)")
+            if isManual {
+                await showCheckFailure(error)
+            }
+            return
+        }
 
         let alert = NSAlert()
-        alert.messageText = "Update Grok for macOS?"
-        alert.informativeText = "Version \(remote) is ready. Grok for macOS will close, update, and reopen."
+        alert.messageText = "Update Grok?"
+        alert.informativeText = "Version \(remote) is ready. Grok will close, update, and reopen."
         alert.alertStyle = .informational
         alert.addButton(withTitle: "Update")
         alert.addButton(withTitle: "Later")
@@ -53,6 +96,19 @@ enum AutoUpdater {
             fail.alertStyle = .warning
             fail.addButton(withTitle: "OK")
             fail.runModal()
+        }
+    }
+
+    @MainActor
+    private static func showCheckFailure(_ error: Error) async {
+        let alert = NSAlert()
+        alert.messageText = "Couldn't Check for Updates"
+        alert.informativeText = "\(error.localizedDescription)\n\nCheck your internet connection and try again."
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "Retry")
+        alert.addButton(withTitle: "Cancel")
+        if alert.runModal() == .alertFirstButtonReturn {
+            await checkAndOfferUpdate(isManual: true)
         }
     }
 
@@ -144,18 +200,6 @@ enum AutoUpdater {
 
     private static func shellQuote(_ value: String) -> String {
         "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
-    }
-
-    static func isNewer(_ remote: String, than local: String) -> Bool {
-        let r = remote.split(separator: ".").compactMap { Int($0) }
-        let l = local.split(separator: ".").compactMap { Int($0) }
-        let count = max(r.count, l.count)
-        for i in 0..<count {
-            let rv = i < r.count ? r[i] : 0
-            let lv = i < l.count ? l[i] : 0
-            if rv != lv { return rv > lv }
-        }
-        return false
     }
 }
 

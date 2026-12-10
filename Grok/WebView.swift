@@ -1,14 +1,16 @@
 import SwiftUI
 import WebKit
 
-final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
+final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate {
     let webView: WKWebView
 
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var isLoading = false
+    @Published var loadError: String?
 
     private var observations: [NSKeyValueObservation] = []
+    private var lastRequestedURL: URL?
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -22,6 +24,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
         self.webView = view
         super.init()
         view.uiDelegate = self
+        view.navigationDelegate = self
 
         observations = [
             view.observe(\.canGoBack, options: [.initial, .new]) { [weak self] webView, _ in
@@ -41,14 +44,67 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
     }
 
     func load(_ url: URL) {
+        lastRequestedURL = url
+        loadError = nil
         webView.load(URLRequest(url: url))
     }
 
     func goBack() { webView.goBack() }
     func goForward() { webView.goForward() }
     func reload() { webView.reload() }
+    func retry() {
+        if let lastRequestedURL {
+            load(lastRequestedURL)
+        } else {
+            webView.reload()
+        }
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        loadError = nil
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        loadError = nil
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        didFailProvisionalNavigation navigation: WKNavigation!,
+        withError error: Error
+    ) {
+        showLoadError(for: error)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        didFail navigation: WKNavigation!,
+        withError error: Error
+    ) {
+        showLoadError(for: error)
+    }
+
+    private func showLoadError(for error: Error) {
+        guard (error as NSError).code != NSURLErrorCancelled else { return }
+        DispatchQueue.main.async {
+            self.loadError = "Check your internet connection and try again."
+        }
+    }
 
     /// Keep sign-in / target=_blank navigations in this window (no popups).
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        if let url = navigationAction.request.url,
+           let scheme = url.scheme?.lowercased(),
+           scheme == "http" || scheme == "https" {
+            lastRequestedURL = url
+        }
+        decisionHandler(.allow)
+    }
+
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,

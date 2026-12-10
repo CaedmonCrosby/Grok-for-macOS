@@ -25,6 +25,13 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
+      - name: Test core logic
+        run: |
+          set -euo pipefail
+          swiftc Grok/GrokURL.swift Grok/VersionComparator.swift Grok/UpdateCheckPolicy.swift Tests/CoreLogicTests.swift \
+            -o "$RUNNER_TEMP/grok-core-tests"
+          "$RUNNER_TEMP/grok-core-tests"
+
       - name: Version
         id: ver
         run: |

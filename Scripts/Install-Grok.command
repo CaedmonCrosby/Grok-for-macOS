@@ -1,5 +1,5 @@
 #!/bin/bash
-# Double-click installer. Terminal runs this, then unlocks Grok for macOS, opens it, pins Dock.
+# Double-click installer. Terminal runs this, unlocks Grok for macOS, and opens it.
 LOG="${HOME}/Library/Logs/Grok-install.log"
 mkdir -p "$(dirname "$LOG")"
 exec >>"$LOG" 2>&1
@@ -58,60 +58,13 @@ Click Done if you see Done and Move to Trash (do not click Move to Trash).
 In Privacy & Security, scroll down, click Open Anyway, then Open."
 fi
 
-add_to_dock() {
-  local app_path="$1"
-  local url="file://${app_path}/"
-  if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -Fq "$app_path"; then
-    return 0
-  fi
-  if ! /usr/bin/defaults write com.apple.dock persistent-apps -array-add "\
-<dict>\
-  <key>tile-data</key>\
-  <dict>\
-    <key>file-data</key>\
-    <dict>\
-      <key>_CFURLString</key>\
-      <string>${url}</string>\
-      <key>_CFURLStringType</key>\
-      <integer>15</integer>\
-    </dict>\
-  </dict>\
-  <key>tile-type</key>\
-  <string>file-tile</string>\
-</dict>"; then
-    echo "Could not add $app_path to the Dock preferences." >&2
-    return 1
-  fi
+osascript <<'EOF'
+display dialog "Grok for macOS is installed and open.
 
-  /usr/bin/killall Dock >/dev/null 2>&1 || true
-  for attempt in {1..10}; do
-    if /usr/bin/defaults read com.apple.dock persistent-apps 2>/dev/null | /usr/bin/grep -Fq "$app_path"; then
-      return 0
-    fi
-    sleep 0.3
-  done
-
-  echo "Grok was not found in the Dock after updating Dock preferences." >&2
-  return 1
-}
-
-if add_to_dock "$DEST"; then
-  osascript <<'EOF'
-display dialog "Grok for macOS is installed, open, and on your Dock.
-
-Next time, click Grok for macOS on the Dock.
+You can find it in Applications. macOS may also show it in the Dock.
 
 To open a shared chat, press Control+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF
-else
-  osascript <<'EOF'
-display dialog "Grok for macOS is installed and open, but macOS did not add it to your Dock.
-
-Open Applications and drag Grok.app onto the Dock to pin it.
-
-To open a shared chat, press Control+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
-EOF
-fi
 
 osascript <<'EOF' >/dev/null 2>&1 || true
 tell application "Terminal"
