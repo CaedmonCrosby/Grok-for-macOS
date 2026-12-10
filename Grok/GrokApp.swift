@@ -29,12 +29,12 @@ struct GrokApp: App {
                 Button("Back") {
                     model.webViewStore.goBack()
                 }
-                .keyboardShortcut(",", modifiers: [.command, .shift])
+                .keyboardShortcut(.leftArrow, modifiers: .command)
 
                 Button("Forward") {
                     model.webViewStore.goForward()
                 }
-                .keyboardShortcut(".", modifiers: [.command, .shift])
+                .keyboardShortcut(.rightArrow, modifiers: .command)
 
                 Button("Reload") {
                     model.webViewStore.reload()
