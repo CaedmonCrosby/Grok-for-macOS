@@ -8,7 +8,7 @@ An unofficial macOS app for Grok.
 2. Open it and double-click **Install Grok for macOS**.
 3. If macOS says **Done** or **Move to Trash**, click **Done** and follow [HOW-TO-OPEN.txt](HOW-TO-OPEN.txt). This is a one-time step.
 
-Grok for macOS requires **macOS 14 or later**. Xcode is not needed to install it.
+Requires **macOS 14 or later**.
 
 ## Use
 
@@ -19,18 +19,6 @@ Grok for macOS requires **macOS 14 or later**. Xcode is not needed to install it
 ## Feedback
 
 Choose **Help → Send Feedback…** to open an email draft to [caedcros@gmail.com](mailto:caedcros@gmail.com). Review and send it yourself; the app does not send diagnostics.
-
-## Build from source
-
-Requires **Xcode 15 or later**:
-
-```bash
-git clone https://github.com/CaedmonCrosby/Grok-for-macOS.git
-cd Grok-for-macOS
-open Grok.xcodeproj
-```
-
-In Xcode, select the **Grok** scheme and press **Run**. App icon sizes are generated from `Grok/Resources/GrokAppIcon.png` with `bash Scripts/generate-app-icon.sh`.
 
 ## License
 
