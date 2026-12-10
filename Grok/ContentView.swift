@@ -7,7 +7,7 @@ struct ContentView: View {
     var body: some View {
         WebView(store: store)
             .ignoresSafeArea()
-            .navigationTitle(store.pageTitle)
+            .navigationTitle("Grok")
             .overlay(alignment: .top) {
                 if store.isLoading {
                     ProgressView()

@@ -7,7 +7,6 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var isLoading = false
-    @Published var pageTitle = "Grok for macOS"
 
     private var observations: [NSKeyValueObservation] = []
 
@@ -33,12 +32,6 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate {
             },
             view.observe(\.isLoading, options: [.initial, .new]) { [weak self] webView, _ in
                 DispatchQueue.main.async { self?.isLoading = webView.isLoading }
-            },
-            view.observe(\.title, options: [.initial, .new]) { [weak self] webView, _ in
-                DispatchQueue.main.async {
-                    let title = webView.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                    self?.pageTitle = title.isEmpty ? "Grok for macOS" : title
-                }
             }
         ]
     }
