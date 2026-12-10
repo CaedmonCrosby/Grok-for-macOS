@@ -6,7 +6,7 @@ on:
     branches:
       - main
     tags:
-      - "v*"
+      - "v0.*"
 
 concurrency:
   group: release-macos
@@ -30,12 +30,16 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            [[ "${GITHUB_REF_NAME}" =~ ^v0\.[0-9]+\.[0-9]+$ ]] || {
+              echo "Release tags must use the v0.x.y format." >&2
+              exit 1
+            }
             RAW="${GITHUB_REF_NAME#v}"
             echo "marketing=$RAW" >> "$GITHUB_OUTPUT"
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           else
-            echo "marketing=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
-            echo "tag=v1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "marketing=0.1.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "tag=v0.1.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           fi
           echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" || "${GITHUB_REF_TYPE}" == "tag" ]]; then
