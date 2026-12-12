@@ -6,7 +6,8 @@ Done    and    Move to Trash.
 
 Click Done. Do not click Move to Trash.
 
-You only do the steps below once. After that, open Grok for macOS from the Dock.
+You only do the steps below once. After that, open Grok from Applications,
+or from the Dock if macOS shows it there.
 
 
 1. Download the app
@@ -35,7 +36,7 @@ You only do the steps below once. After that, open Grok for macOS from the Dock.
 
 4. Wait
 
-   The Mac installs Grok for macOS, opens it, and puts it on the Dock.
+   The Mac installs and opens Grok. macOS may also show it in the Dock.
    If a window asks you to confirm, click Open or OK.
 
    You will not be asked for a password for this step.
@@ -44,7 +45,7 @@ You only do the steps below once. After that, open Grok for macOS from the Dock.
 
 5. Next time
 
-   Click Grok for macOS on the Dock.
+   Open Grok from Applications, or from the Dock if macOS shows it there.
    Do not download it again.
 
    To open a shared chat, press Control+K and paste the link.

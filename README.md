@@ -6,7 +6,7 @@ An unofficial macOS app for Grok.
 
 1. Download the [latest DMG](https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest/download/Grok-for-macOS.dmg).
 2. Open it and double-click **Install Grok for macOS**.
-3. If macOS says **Done** or **Move to Trash**, click **Done** and follow [HOW-TO-OPEN.txt](HOW-TO-OPEN.txt). This is a one-time step.
+3. If macOS says **Done** or **Move to Trash**, click **Done**. Open the DMG's **If the Mac blocks it.html** for the step-by-step guide and Copy command button, or use [HOW-TO-OPEN.txt](HOW-TO-OPEN.txt). This is a one-time step.
 
 Requires **macOS 14 or later**.
 

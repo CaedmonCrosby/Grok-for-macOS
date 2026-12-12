@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to open Grok for macOS</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    h1 { line-height: 1.2; }
+    li { margin: 12px 0; }
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 130px;
+      margin: 12px 0;
+      padding: 12px;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow-wrap: anywhere;
+      resize: vertical;
+    }
+    button {
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #status { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <h1>How to open Grok for macOS</h1>
+  <p>If macOS says the app cannot be opened and offers <strong>Done</strong> or <strong>Move to Trash</strong>, click <strong>Done</strong>. Do not click Move to Trash.</p>
+  <p>You only need to do this once.</p>
+
+  <ol>
+    <li>
+      Download <a href="https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest/download/Grok-for-macOS.dmg">Grok-for-macOS.dmg</a>
+      and leave it in your Downloads folder. Do not rename it.
+    </li>
+    <li>
+      Open Terminal. Click the magnifying glass at the top right of the screen,
+      type <strong>Terminal</strong>, and press Return.
+    </li>
+    <li>
+      Click the button below to copy the command. Then click in Terminal,
+      press Command+V, and press Return.
+      <textarea id="command" aria-label="Terminal command" readonly>DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2&gt;/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" &gt;/dev/null 2&gt;&amp;1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/Install Grok for macOS.command"</textarea>
+      <button id="copy" type="button">Copy command</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </li>
+    <li>
+      Wait while Grok installs and opens. macOS may also show it in the Dock.
+      If a window asks you to confirm, click Open or OK.
+    </li>
+  </ol>
+
+  <p>Next time, open Grok from Applications, or from the Dock if macOS shows it there. To open a shared chat, press Control+K and paste the link.</p>
+
+  <script>
+    const command = document.getElementById("command");
+    const status = document.getElementById("status");
+
+    function fallbackCopy() {
+      command.focus();
+      command.select();
+      return document.execCommand("copy");
+    }
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(command.value);
+        } else if (!fallbackCopy()) {
+          throw new Error("Copy failed");
+        }
+        status.textContent = "Copied. Paste it into Terminal with Command+V.";
+      } catch {
+        if (fallbackCopy()) {
+          status.textContent = "Copied. Paste it into Terminal with Command+V.";
+        } else {
+          command.focus();
+          command.select();
+          status.textContent = "The command is selected. Press Command+C to copy it.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

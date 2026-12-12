@@ -59,7 +59,8 @@ tell application "Finder"
     end try
     set position of item "Install Grok for macOS.command" to {280, 300}
     try
-      set position of item "If the Mac blocks it.txt" to {560, 300}
+      set position of item "If the Mac blocks it.html" to {560, 300}
+      set position of item "If the Mac blocks it.txt" to {740, 300}
     end try
     try
       set extension hidden of item "Install Grok for macOS.command" to true

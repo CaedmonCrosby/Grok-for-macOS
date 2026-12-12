@@ -119,7 +119,7 @@ jobs:
             That link is the app. The green **Code** button on the repository page is only the source code.
 
             ## If the Mac says Done and Move to Trash
-            Click **Done**. Then follow [HOW-TO-OPEN.txt](https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/HOW-TO-OPEN.txt). Paste the one command into Terminal. You do this once.
+            Click **Done**. Open the disk image and double-click **If the Mac blocks it.html** for the step-by-step guide and Copy command button. You do this once.
 
             If the Mac does not warn you: open the file and double-click **Install Grok for macOS**.
 
