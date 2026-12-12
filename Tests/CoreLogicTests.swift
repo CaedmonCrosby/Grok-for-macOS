@@ -41,22 +41,32 @@ enum CoreLogicTests {
     private static func testUpdateCheckPolicy() {
         let now = Date()
         expect(
-            UpdateCheckPolicy.shouldCheckAutomatically(lastCheck: nil, now: now),
+            UpdateCheckPolicy.shouldCheckAutomatically(installedVersion: "0.1.8", lastCheck: nil, now: now),
             "The first automatic check should run"
         )
         expect(
-            !UpdateCheckPolicy.shouldCheckAutomatically(
+            UpdateCheckPolicy.shouldCheckAutomatically(
+                installedVersion: "0.1.8",
                 lastCheck: now.addingTimeInterval(-UpdateCheckPolicy.interval + 1),
                 now: now
             ),
-            "Automatic checks should wait until the full week has elapsed"
+            "Beta builds should check on every launch"
+        )
+        expect(
+            !UpdateCheckPolicy.shouldCheckAutomatically(
+                installedVersion: "1.0",
+                lastCheck: now.addingTimeInterval(-UpdateCheckPolicy.interval + 1),
+                now: now
+            ),
+            "Stable builds should wait after a successful update check"
         )
         expect(
             UpdateCheckPolicy.shouldCheckAutomatically(
+                installedVersion: "1.0",
                 lastCheck: now.addingTimeInterval(-UpdateCheckPolicy.interval),
                 now: now
             ),
-            "Automatic checks should run when a full week has elapsed"
+            "Stable builds should check after the full week has elapsed"
         )
     }
 

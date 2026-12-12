@@ -40,6 +40,7 @@ enum AutoUpdater {
         let now = Date()
         if !isManual,
            !UpdateCheckPolicy.shouldCheckAutomatically(
+                installedVersion: current,
                 lastCheck: defaults.object(forKey: lastCheckKey) as? Date,
                 now: now
            ) {
