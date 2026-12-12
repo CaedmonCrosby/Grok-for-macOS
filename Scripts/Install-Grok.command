@@ -36,7 +36,7 @@ done
 [[ -n "$SRC" ]] || fail "The Grok for macOS app was not next to this installer. Open the disk image again and double-click Install Grok for macOS."
 
 osascript -e 'display notification "Installing Grok for macOS…" with title "Grok for macOS"' >/dev/null 2>&1 || true
-osascript -e 'tell application "Grok for macOS" to quit' >/dev/null 2>&1 || true
+osascript -e 'tell application "Grok" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
 DEST="/Applications/Grok.app"
