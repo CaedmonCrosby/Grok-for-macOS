@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-icon disk image: big instructions in the background, one installer to double-click.
+# One-icon disk image: open the HTML guide to copy and run the installer command.
 set -euo pipefail
 
 STAGE="${1:?Usage: $0 /path/to/staged-folder /path/to/out.dmg}"
@@ -42,7 +42,7 @@ current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:"$
 EOF
 fi
 
-# Lay the window out so the only thing to click sits under the instructions.
+# The HTML guide is the only visible item; it copies the command that runs the installer.
 osascript <<EOF || echo "Finder layout skipped"
 tell application "Finder"
   tell disk "$VOL"
@@ -57,10 +57,10 @@ tell application "Finder"
     try
       set background picture of theView to file ".background:background.png"
     end try
-    set position of item "Install Grok for macOS.command" to {280, 300}
+    set position of item "Start here.html" to {400, 300}
     try
-      set position of item "If the Mac blocks it.html" to {560, 300}
-      set position of item "If the Mac blocks it.txt" to {740, 300}
+      set position of item "Install Grok for macOS.command" to {400, 300}
+      set position of item "If the Mac blocks it.txt" to {400, 300}
     end try
     try
       set extension hidden of item "Install Grok for macOS.command" to true
@@ -74,6 +74,7 @@ end tell
 EOF
 
 chflags hidden "$MOUNT/.background" || true
+chflags hidden "$MOUNT/Install Grok for macOS.command" "$MOUNT/If the Mac blocks it.txt" || true
 sync
 sleep 2
 

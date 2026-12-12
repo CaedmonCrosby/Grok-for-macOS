@@ -119,9 +119,9 @@ jobs:
             That link is the app. The green **Code** button on the repository page is only the source code.
 
             ## If the Mac says Done and Move to Trash
-            Click **Done**. Open the disk image and double-click **If the Mac blocks it.html** for the step-by-step guide and Copy command button. You do this once.
+            Click **Done**. Open the disk image and double-click **Start here.html** for the step-by-step guide and Copy command button. You do this once.
 
-            If the Mac does not warn you: open the file and double-click **Install Grok for macOS**.
+            The guide's Copy command runs the installer from the disk image. You only need to do this once.
 
             Press **Control+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
