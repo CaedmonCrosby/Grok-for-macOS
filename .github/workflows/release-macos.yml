@@ -123,7 +123,7 @@ jobs:
 
             The guide's Copy command runs the installer from the disk image. You only need to do this once.
 
-            Press **Control+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
+            Press **Command+Shift+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
             Installed copies check GitHub for newer releases (`Grok.app.zip`) and can update themselves.
 

@@ -13,7 +13,7 @@ Requires **macOS 14 or later**.
 ## Use
 
 - Browse Grok in a native macOS window.
-- Press **Control+K** or choose **File → Open Share Link…** to open a shared conversation.
+- Press **Command+Shift+K** or choose **File → Open Share Link…** to open a shared conversation.
 - Use **Navigate → Back/Forward/Reload** (⌘←, ⌘→, and ⌘R).
 - Choose **Grok → Check for Updates…** to check manually; automatic checks run at most once a week.
 - If Grok cannot load a page, use **Try Again** to retry.

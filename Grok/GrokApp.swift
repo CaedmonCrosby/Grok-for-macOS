@@ -30,7 +30,7 @@ struct GrokApp: App {
                 Button("Open Share Link…") {
                     model.openShareSheet()
                 }
-                .keyboardShortcut("k", modifiers: .control)
+                .keyboardShortcut("k", modifiers: [.command, .shift])
             }
             CommandMenu("Navigate") {
                 Button("Back") {

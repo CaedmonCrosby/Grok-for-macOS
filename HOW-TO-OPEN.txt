@@ -48,7 +48,7 @@ or from the Dock if macOS shows it there.
    Open Grok from Applications, or from the Dock if macOS shows it there.
    Do not download it again.
 
-   To open a shared chat, press Control+K and paste the link.
+   To open a shared chat, press Command+Shift+K and paste the link.
 
 
 If Terminal says "Put Grok-for-macOS.dmg in Downloads first."

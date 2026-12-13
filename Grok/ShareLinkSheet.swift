@@ -13,7 +13,7 @@ struct ShareLinkSheet: View {
             Text("Open Grok Share Link")
                 .font(.headline)
 
-            Text("Paste a Grok conversation share URL, then click Open. Control+K opens this again.")
+            Text("Paste a Grok conversation share URL, then click Open. Command+Shift+K opens this again.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
