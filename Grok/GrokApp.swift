@@ -8,6 +8,7 @@ struct GrokApp: App {
     @StateObject private var model = AppModel()
 
     init() {
+        CloseWindowShortcut.install()
         AutoUpdater.checkSoonAfterLaunch()
     }
 
@@ -61,6 +62,25 @@ struct GrokApp: App {
                     }
                 }
             }
+        }
+    }
+}
+
+/// WKWebView can swallow Command+W; close the key window ourselves.
+private enum CloseWindowShortcut {
+    private static var installed = false
+
+    static func install() {
+        guard !installed else { return }
+        installed = true
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            guard flags == .command,
+                  event.charactersIgnoringModifiers?.lowercased() == "w" else {
+                return event
+            }
+            NSApp.keyWindow?.performClose(nil)
+            return nil
         }
     }
 }

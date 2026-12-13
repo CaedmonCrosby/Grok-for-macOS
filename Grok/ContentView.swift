@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ContentView: View {
@@ -7,7 +8,8 @@ struct ContentView: View {
     var body: some View {
         WebView(store: store)
             .ignoresSafeArea()
-            .navigationTitle("Grok")
+            .navigationTitle(store.pageTitle)
+            .background(WindowTitleBridge(title: store.pageTitle))
             .overlay {
                 if let loadError = store.loadError {
                     ContentUnavailableView {
@@ -34,6 +36,7 @@ struct ContentView: View {
                 ShareLinkSheet(
                     text: $model.shareLinkText,
                     onOpen: { url in
+                        guard GrokURL.parse(url.absoluteString) != nil else { return }
                         model.showShareSheet = false
                         store.load(url)
                     },
@@ -47,5 +50,21 @@ struct ContentView: View {
                     store.load(GrokURL.home)
                 }
             }
+    }
+}
+
+private struct WindowTitleBridge: NSViewRepresentable {
+    let title: String
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView(frame: .zero)
+        view.isHidden = true
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        DispatchQueue.main.async {
+            nsView.window?.title = title
+        }
     }
 }

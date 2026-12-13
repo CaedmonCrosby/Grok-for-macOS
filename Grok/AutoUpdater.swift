@@ -152,11 +152,12 @@ enum AutoUpdater {
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: applyCopy.path)
 
         let dest = Bundle.main.bundleURL.path
+        let pid = ProcessInfo.processInfo.processIdentifier
         let helper = work.appendingPathComponent("wait-and-apply.sh")
         let script = """
         #!/bin/bash
         set -euo pipefail
-        while pgrep -x Grok >/dev/null 2>&1; do sleep 0.4; done
+        while /bin/kill -0 \(pid) >/dev/null 2>&1; do sleep 0.4; done
         sleep 0.6
         \(shellQuote(applyCopy.path)) \(shellQuote(newApp.path)) \(shellQuote(dest)) --open
         """

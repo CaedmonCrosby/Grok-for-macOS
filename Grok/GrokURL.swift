@@ -32,13 +32,26 @@ enum GrokURL {
             return nil
         }
 
+        if let port = components.port, port != 80, port != 443 {
+            return nil
+        }
+
         components.scheme = "https"
         components.host = host
+        components.port = nil
+        components.user = nil
+        components.password = nil
         components.fragment = nil
 
         let path = components.path
+        if path.contains("..") || path.contains("//") {
+            return nil
+        }
+
         if host == "share.x.ai" {
             guard path != "/", !path.isEmpty else { return nil }
+            let slug = path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            guard !slug.isEmpty, !slug.contains("/") else { return nil }
             return components.url
         }
 
@@ -46,7 +59,7 @@ enum GrokURL {
         guard lower.hasPrefix("/share/") else { return nil }
         let slug = lower.dropFirst("/share/".count)
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        guard !slug.isEmpty else { return nil }
+        guard !slug.isEmpty, !slug.contains("/") else { return nil }
         return components.url
     }
 }

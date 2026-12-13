@@ -27,6 +27,16 @@ enum CoreLogicTests {
         expect(GrokURL.parse("https://example.com/share/abc") == nil, "Unknown hosts must be rejected")
         expect(GrokURL.parse("javascript:alert(1)") == nil, "Non-HTTP schemes must be rejected")
         expect(GrokURL.parse("https://grok.com/share/") == nil, "Empty share slugs must be rejected")
+        expect(GrokURL.parse("https://grok.com/chat/abc") == nil, "Non-share Grok paths must be rejected")
+        expect(GrokURL.parse("https://example.com/") == nil, "Arbitrary websites must be rejected")
+        expect(
+            GrokURL.parse("https://user:pass@grok.com/share/abc")?.absoluteString
+                == "https://grok.com/share/abc",
+            "Share links must drop credentials"
+        )
+        expect(GrokURL.parse("https://grok.com:8080/share/abc") == nil, "Non-default ports must be rejected")
+        expect(GrokURL.parse("https://grok.com/share/abc/extra") == nil, "Share slugs must be a single path segment")
+        expect(GrokURL.parse("https://share.x.ai/a/b") == nil, "Legacy share links must be a single path segment")
     }
 
     private static func testVersionComparison() {

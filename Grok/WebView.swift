@@ -8,6 +8,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     @Published var canGoForward = false
     @Published var isLoading = false
     @Published var loadError: String?
+    @Published var pageTitle = "Grok"
 
     private var observations: [NSKeyValueObservation] = []
     private var lastRequestedURL: URL?
@@ -35,8 +36,27 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
             },
             view.observe(\.isLoading, options: [.initial, .new]) { [weak self] webView, _ in
                 DispatchQueue.main.async { self?.isLoading = webView.isLoading }
+            },
+            view.observe(\.title, options: [.initial, .new]) { [weak self] _, _ in
+                DispatchQueue.main.async { self?.refreshPageTitle() }
+            },
+            view.observe(\.url, options: [.initial, .new]) { [weak self] _, _ in
+                DispatchQueue.main.async { self?.refreshPageTitle() }
             }
         ]
+    }
+
+    private func refreshPageTitle() {
+        let title = webView.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !title.isEmpty {
+            pageTitle = title
+            return
+        }
+        if let host = webView.url?.host, !host.isEmpty {
+            pageTitle = host
+            return
+        }
+        pageTitle = "Grok"
     }
 
     deinit {
