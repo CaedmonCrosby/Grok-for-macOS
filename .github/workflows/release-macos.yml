@@ -125,6 +125,8 @@ jobs:
 
             Press **Command+Shift+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
+            View the app's changelog from **Grok → What's New…** or in [CHANGELOG.md](https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/CHANGELOG.md).
+
             Installed copies check GitHub for newer releases (`Grok.app.zip`) and can update themselves.
 
             (No Apple Developer fee. If the Mac blocks the first open, use HOW-TO-OPEN.txt once.)

@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct GrokApp: App {
+    @Environment(\.openWindow) private var openWindow
     private static let feedbackURL = URL(string: "mailto:caedcros@gmail.com?subject=Feedback%20for%20Grok%20for%20macOS")!
 
     @StateObject private var model = AppModel()
@@ -21,6 +22,9 @@ struct GrokApp: App {
         .defaultSize(width: 1180, height: 780)
         .commands {
             CommandGroup(after: .appInfo) {
+                Button("What’s New…") {
+                    openWindow(id: "whats-new")
+                }
                 Button("Check for Updates…") {
                     Task {
                         await AutoUpdater.checkNow()
@@ -61,6 +65,11 @@ struct GrokApp: App {
                         return
                     }
                 }
+
+                Window("What’s New", id: "whats-new") {
+                    WhatsNewView()
+                }
+                .defaultSize(width: 560, height: 640)
             }
         }
     }

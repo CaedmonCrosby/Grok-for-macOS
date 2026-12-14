@@ -1,0 +1,50 @@
+# Grok for macOS — What's New
+
+## 1.0.1
+- Added an in-app What's New window with a release history.
+
+## 1.0.0
+- Window titles now reflect the open Grok page.
+- Improved shared-link validation and update reliability.
+- Added Command+W to close the app window.
+- The installer can add Grok to the Dock.
+
+## 0.1.12
+- Changed the Open Share Link shortcut to Command+Shift+K so it doesn't conflict with Grok.com.
+
+## 0.1.11
+- Made the HTML setup guide the first thing users open from the disk image.
+
+## 0.1.10
+- Added a Copy command button to the HTML setup guide.
+
+## 0.1.9
+- Beta versions check for updates every time the app launches.
+
+## 0.1.8
+- Changed the macOS app and menu-bar name to Grok.
+
+## 0.1.7
+- Added manual update checks, clearer update status, and retry after a check fails.
+- Added a retry screen for pages that fail to load.
+
+## 0.1.6
+- Improved installer Dock-pin verification.
+
+## 0.1.5
+- Set the app window title to Grok.
+
+## 0.1.4
+- Removed unused logo files from the app.
+
+## 0.1.3
+- Added keyboard shortcuts for Back, Forward, and Reload.
+
+## 0.1.2
+- Added automatic update checks for beta versions.
+
+## 0.1.1
+- Restored the metallic Grok app icon.
+
+## 0.1.0
+- First pre-1.0 beta release.
