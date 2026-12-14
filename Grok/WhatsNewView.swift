@@ -9,7 +9,7 @@ struct WhatsNewView: View {
     }
 
     private let releases = [
-        Release(version: "1.0.1", changes: [
+        Release(version: "1.0.2", changes: [
             "Added an in-app What’s New window with a release history."
         ]),
         Release(version: "1.0.0", changes: [

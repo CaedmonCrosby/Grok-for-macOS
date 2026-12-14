@@ -65,13 +65,13 @@ struct GrokApp: App {
                         return
                     }
                 }
-
-                Window("What’s New", id: "whats-new") {
-                    WhatsNewView()
-                }
-                .defaultSize(width: 560, height: 640)
             }
         }
+
+        Window("What’s New", id: "whats-new") {
+            WhatsNewView()
+        }
+        .defaultSize(width: 560, height: 640)
     }
 }
 
