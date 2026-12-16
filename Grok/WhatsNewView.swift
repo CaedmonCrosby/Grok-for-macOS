@@ -9,6 +9,9 @@ struct WhatsNewView: View {
     }
 
     private let releases = [
+        Release(version: "1.0.3", changes: [
+            "What’s New is now also in the Help menu."
+        ]),
         Release(version: "1.0.2", changes: [
             "Added an in-app What’s New window with a release history."
         ]),

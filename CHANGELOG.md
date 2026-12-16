@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.3
+- What's New is now also in the Help menu.
+
 ## 1.0.2
 - Added an in-app What's New window with a release history.
 

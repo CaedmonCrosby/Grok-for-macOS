@@ -16,7 +16,7 @@ Requires **macOS 14 or later**.
 - Press **Command+Shift+K** or choose **File → Open Share Link…** to open a shared conversation.
 - Use **Navigate → Back/Forward/Reload** (⌘←, ⌘→, and ⌘R).
 - Choose **Grok → Check for Updates…** to check manually; automatic checks run at most once a week.
-- Choose **Grok → What’s New…** to read the app’s changelog.
+- Choose **Help → What’s New…** (or **Grok → What’s New…**) to read the app’s changelog.
 - If Grok cannot load a page, use **Try Again** to retry.
 
 ## Feedback

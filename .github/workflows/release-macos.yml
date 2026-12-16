@@ -80,7 +80,14 @@ jobs:
           set -euo pipefail
           APP="$(find DerivedData -type d -name 'Grok.app' | head -n 1)"
           echo "path=$APP" >> "$GITHUB_OUTPUT"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
+          PLIST="$APP/Contents/Info.plist"
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+          BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")"
+          EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PLIST")"
+          echo "Built $BUNDLE_ID $VERSION"
+          [[ "$VERSION" == "${{ steps.ver.outputs.marketing }}" ]] || { echo "Version mismatch: $VERSION" >&2; exit 1; }
+          [[ "$BUNDLE_ID" == "com.caedmoncrosby.Grok" ]] || { echo "Unexpected bundle id: $BUNDLE_ID" >&2; exit 1; }
+          test -x "$APP/Contents/MacOS/$EXECUTABLE"
           test -s "$APP/Contents/Resources/Assets.car"
           test -f "$APP/Contents/Resources/apply-app.sh"
           ls -la "$APP"

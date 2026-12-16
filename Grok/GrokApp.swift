@@ -54,6 +54,9 @@ struct GrokApp: App {
                 .keyboardShortcut("r", modifiers: .command)
             }
             CommandGroup(after: .help) {
+                Button("What’s New…") {
+                    openWindow(id: "whats-new")
+                }
                 Button("Send Feedback…") {
                     guard NSWorkspace.shared.open(Self.feedbackURL) else {
                         let alert = NSAlert()

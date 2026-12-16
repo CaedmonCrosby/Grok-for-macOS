@@ -26,6 +26,7 @@ xcuserdata/
 # Accidental local extract of release zip
 Grok-for-macOS-1/
 Grok-for-macOS-*/
+GrokShare-*/
 dist/
 DerivedData/
 
