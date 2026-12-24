@@ -53,7 +53,9 @@ jobs:
             }
             echo "marketing=$VERSION" >> "$GITHUB_OUTPUT"
             echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-            if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            # Empty output means the tag is free. A failed lookup stops the step (set -e).
+            REMOTE_TAG="$(git ls-remote --tags origin "refs/tags/v$VERSION")"
+            if [[ -n "$REMOTE_TAG" ]]; then
               TAG_EXISTS=true
             fi
           fi
