@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import AppKit
 
 final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate {
     let webView: WKWebView
@@ -111,7 +112,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         }
     }
 
-    /// Keep sign-in / target=_blank navigations in this window (no popups).
+    /// Keep Grok and sign-in navigations in this window; send other sites to the browser.
     func webView(
         _ webView: WKWebView,
         decidePolicyFor navigationAction: WKNavigationAction,
@@ -120,6 +121,13 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         if let url = navigationAction.request.url,
            let scheme = url.scheme?.lowercased(),
            scheme == "http" || scheme == "https" {
+            guard GrokURL.isInAppWebURL(url) else {
+                if !NSWorkspace.shared.open(url) {
+                    NSLog("Could not open external URL host: %@", url.host ?? "(unknown)")
+                }
+                decisionHandler(.cancel)
+                return
+            }
             lastRequestedURL = url
         }
         decisionHandler(.allow)

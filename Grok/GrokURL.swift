@@ -1,6 +1,18 @@
 import Foundation
 
 enum GrokURL {
+    private static let inAppHostRoots: Set<String> = [
+        "grok.com",
+        "x.ai",
+        "spacexsi.com",
+        "accounts.google.com",
+        "appleid.apple.com",
+        "login.microsoftonline.com",
+        "login.live.com",
+        "x.com",
+        "twitter.com"
+    ]
+
     private static let allowedHosts: Set<String> = [
         "grok.com",
         "www.grok.com",
@@ -10,6 +22,16 @@ enum GrokURL {
     ]
 
     static let home = URL(string: "https://grok.com")!
+
+    static func isInAppWebURL(_ url: URL) -> Bool {
+        guard let scheme = url.scheme?.lowercased(),
+              scheme == "http" || scheme == "https",
+              let host = url.host?.lowercased() else {
+            return false
+        }
+
+        return inAppHostRoots.contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
 
     /// Allowed: grok.com/share/…, grok.x.ai/share/…, or legacy share.x.ai/…
     static func parse(_ raw: String) -> URL? {

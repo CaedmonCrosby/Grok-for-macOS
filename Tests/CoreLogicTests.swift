@@ -4,6 +4,7 @@ import Foundation
 enum CoreLogicTests {
     static func main() {
         testShareLinkParsing()
+        testInAppWebURLPolicy()
         testVersionComparison()
         testUpdateCheckPolicy()
         print("Core logic tests passed.")
@@ -37,6 +38,16 @@ enum CoreLogicTests {
         expect(GrokURL.parse("https://grok.com:8080/share/abc") == nil, "Non-default ports must be rejected")
         expect(GrokURL.parse("https://grok.com/share/abc/extra") == nil, "Share slugs must be a single path segment")
         expect(GrokURL.parse("https://share.x.ai/a/b") == nil, "Legacy share links must be a single path segment")
+    }
+
+    private static func testInAppWebURLPolicy() {
+        expect(GrokURL.isInAppWebURL(URL(string: "https://grok.com/chat")!), "Grok should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://grok.x.ai/chat")!), "x.ai subdomains should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://spacexsi.com/login")!), "SpaceXSI should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://accounts.google.com/")!), "Google sign-in should stay in-app")
+        expect(!GrokURL.isInAppWebURL(URL(string: "https://example.com/")!), "Other sites should open externally")
+        expect(!GrokURL.isInAppWebURL(URL(string: "https://notgrok.com/")!), "Lookalike domains must not stay in-app")
+        expect(!GrokURL.isInAppWebURL(URL(string: "ftp://grok.com/")!), "Non-web schemes are not in-app web URLs")
     }
 
     private static func testVersionComparison() {
