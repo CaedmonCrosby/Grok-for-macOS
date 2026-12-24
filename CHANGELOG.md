@@ -1,5 +1,10 @@
 # Grok for macOS — What's New
 
+## 1.0.4
+- Links to other websites open in your default browser instead of inside Grok.
+- Grok, x.ai, and sign-in pages stay inside the app.
+- What's New now reads from CHANGELOG.md, so the app and the release notes stay in sync.
+
 ## 1.0.3
 - What's New is now also in the Help menu.
 
