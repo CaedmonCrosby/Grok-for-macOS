@@ -45,11 +45,25 @@ jobs:
             echo "marketing=$RAW" >> "$GITHUB_OUTPUT"
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           else
-            echo "marketing=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
-            echo "tag=v1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            # Branch pushes use the newest version heading in CHANGELOG.md (## x.y.z).
+            VERSION="$(sed -n 's/^## \([0-9]*\.[0-9]*\.[0-9]*\)[[:space:]]*$/\1/p' CHANGELOG.md | head -n 1)"
+            [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+              echo "CHANGELOG.md must have a '## x.y.z' heading above its entries." >&2
+              exit 1
+            }
+            echo "marketing=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+            if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+              TAG_EXISTS=true
+            fi
           fi
           echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
-          echo "publish=true" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF_TYPE}" != "tag" && "${TAG_EXISTS:-false}" == "true" ]]; then
+            echo "::warning::v${VERSION} already exists; add a new '## x.y.z' entry to CHANGELOG.md to publish a release."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build Release app (ad-hoc sign)
         run: |
