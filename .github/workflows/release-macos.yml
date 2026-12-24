@@ -49,13 +49,7 @@ jobs:
             echo "tag=v1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           fi
           echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
-          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" || "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          else
-            # Push to main validates the build; publish only on tag or manual run
-            # so every typo fix does not become "latest" for AutoUpdater.
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
 
       - name: Build Release app (ad-hoc sign)
         run: |
