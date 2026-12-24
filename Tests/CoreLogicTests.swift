@@ -5,6 +5,7 @@ enum CoreLogicTests {
     static func main() {
         testShareLinkParsing()
         testInAppWebURLPolicy()
+        testChangelogParsing()
         testVersionComparison()
         testUpdateCheckPolicy()
         print("Core logic tests passed.")
@@ -48,6 +49,31 @@ enum CoreLogicTests {
         expect(!GrokURL.isInAppWebURL(URL(string: "https://example.com/")!), "Other sites should open externally")
         expect(!GrokURL.isInAppWebURL(URL(string: "https://notgrok.com/")!), "Lookalike domains must not stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "ftp://grok.com/")!), "Non-web schemes are not in-app web URLs")
+    }
+
+    private static func testChangelogParsing() {
+        let markdown = """
+        # Release history
+        - Ignore bullets before the first release.
+
+        ## 2.1.0
+        -  First change.
+        Notes that are not bullets are ignored.
+        - Second change.
+
+        ### Not a release
+        - Also ignored.
+
+        ## 2.0.0
+        - Older release.
+        """
+
+        let releases = ChangelogParser.parse(markdown)
+        expect(releases.count == 2, "Only level-two release headings should be parsed")
+        expect(releases[0].version == "2.1.0", "Releases should retain their source order")
+        expect(releases[0].changes == ["First change.", "Second change."], "Bullets should be trimmed and collected")
+        expect(releases[1].version == "2.0.0", "Each release heading should create an entry")
+        expect(releases[1].changes == ["Older release."], "Empty bullets should be ignored")
     }
 
     private static func testVersionComparison() {

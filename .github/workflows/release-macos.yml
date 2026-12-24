@@ -28,7 +28,7 @@ jobs:
       - name: Test core logic
         run: |
           set -euo pipefail
-          swiftc Grok/GrokURL.swift Grok/VersionComparator.swift Grok/UpdateCheckPolicy.swift Tests/CoreLogicTests.swift \
+          swiftc Grok/GrokURL.swift Grok/ChangelogParser.swift Grok/VersionComparator.swift Grok/UpdateCheckPolicy.swift Tests/CoreLogicTests.swift \
             -o "$RUNNER_TEMP/grok-core-tests"
           "$RUNNER_TEMP/grok-core-tests"
 
@@ -90,6 +90,7 @@ jobs:
           test -x "$APP/Contents/MacOS/$EXECUTABLE"
           test -s "$APP/Contents/Resources/Assets.car"
           test -f "$APP/Contents/Resources/apply-app.sh"
+          test -f "$APP/Contents/Resources/CHANGELOG.md"
           ls -la "$APP"
 
       - name: Package zip + dmg
