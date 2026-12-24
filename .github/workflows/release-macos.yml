@@ -10,7 +10,8 @@ on:
 
 concurrency:
   group: release-macos
-  cancel-in-progress: true
+  # Never cancel a release that is already publishing; queue the next push instead.
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -34,6 +35,8 @@ jobs:
 
       - name: Version
         id: ver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
@@ -45,27 +48,25 @@ jobs:
             echo "marketing=$RAW" >> "$GITHUB_OUTPUT"
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           else
-            # Branch pushes use the newest version heading in CHANGELOG.md (## x.y.z).
-            VERSION="$(sed -n 's/^## \([0-9]*\.[0-9]*\.[0-9]*\)[[:space:]]*$/\1/p' CHANGELOG.md | head -n 1)"
-            [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-              echo "CHANGELOG.md must have a '## x.y.z' heading above its entries." >&2
-              exit 1
-            }
+            # Branch pushes: next patch after the highest published v1.x.y release.
+            # Tags that exist without a release (old history) are skipped too.
+            LAST="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate -q '.[].tag_name' \
+              | sed -n 's/^v\(1\.[0-9]*\.[0-9]*\)$/\1/p' | sort -V | tail -n 1)"
+            [[ -n "$LAST" ]] || { echo "No published v1.x.y release found to increment." >&2; exit 1; }
+            IFS=. read -r MAJOR MINOR PATCH <<< "$LAST"
+            PATCH=$((PATCH + 1))
+            while :; do
+              VERSION="$MAJOR.$MINOR.$PATCH"
+              # Empty output means the tag is free. A failed lookup stops the step (set -e).
+              REMOTE_TAG="$(git ls-remote --tags origin "refs/tags/v$VERSION")"
+              [[ -z "$REMOTE_TAG" ]] && break
+              PATCH=$((PATCH + 1))
+            done
             echo "marketing=$VERSION" >> "$GITHUB_OUTPUT"
             echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-            # Empty output means the tag is free. A failed lookup stops the step (set -e).
-            REMOTE_TAG="$(git ls-remote --tags origin "refs/tags/v$VERSION")"
-            if [[ -n "$REMOTE_TAG" ]]; then
-              TAG_EXISTS=true
-            fi
           fi
           echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
-          if [[ "${GITHUB_REF_TYPE}" != "tag" && "${TAG_EXISTS:-false}" == "true" ]]; then
-            echo "::warning::v${VERSION} already exists; add a new '## x.y.z' entry to CHANGELOG.md to publish a release."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
 
       - name: Build Release app (ad-hoc sign)
         run: |
