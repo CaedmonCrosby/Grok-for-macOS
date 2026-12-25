@@ -1,5 +1,9 @@
 # Grok for macOS — What's New
 
+## 1.0.14
+- The setup guide shows the full install command and explains what each line does.
+- After a copy, the button says Copied! and stays in the same black-and-white style as the page.
+
 ## 1.0.13
 - The setup guide is clearer, and the copy button turns green and says Copied!
 
