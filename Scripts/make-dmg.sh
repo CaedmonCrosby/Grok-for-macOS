@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-icon disk image: open the HTML guide to copy and run the installer command.
+# Disk image that shows only Start here.html. The installer lives in .install.
 set -euo pipefail
 
 STAGE="${1:?Usage: $0 /path/to/staged-folder /path/to/out.dmg}"
@@ -29,20 +29,10 @@ hdiutil create -size "${SIZE_MB}m" -fs HFS+ -volname "$VOL" "$TMP_DMG" >/dev/nul
 hdiutil attach -readwrite -noverify -noautoopen -mountpoint "$MOUNT" "$TMP_DMG" >/dev/null
 
 ditto "$STAGE" "$MOUNT/"
-chmod +x "$MOUNT/Install Grok for macOS.command"
-chflags hidden "$MOUNT/App" || true
+chmod +x "$MOUNT/.install/Install Grok for macOS.command" "$MOUNT/.install/apply-app.sh"
 /usr/bin/xattr -cr "$MOUNT" || true
 
-ICON_PNG="$(cd "$(dirname "$0")/.." && pwd)/Grok/Resources/GrokAppIcon.png"
-if [[ -f "$ICON_PNG" ]]; then
-  osascript <<EOF || true
-use framework "AppKit"
-set image to current application's NSImage's alloc()'s initWithContentsOfFile:"${ICON_PNG}"
-current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:"${MOUNT}/Install Grok for macOS.command" options:0
-EOF
-fi
-
-# The HTML guide is the only visible item; it copies the command that runs the installer.
+# The HTML guide is the only visible item. It copies the command that runs the installer.
 osascript <<EOF || echo "Finder layout skipped"
 tell application "Finder"
   tell disk "$VOL"
@@ -58,13 +48,6 @@ tell application "Finder"
       set background picture of theView to file ".background:background.png"
     end try
     set position of item "Start here.html" to {400, 300}
-    try
-      set position of item "Install Grok for macOS.command" to {400, 300}
-      set position of item "If the Mac blocks it.txt" to {400, 300}
-    end try
-    try
-      set extension hidden of item "Install Grok for macOS.command" to true
-    end try
     update without registering applications
     delay 1
     close
@@ -73,10 +56,20 @@ tell application "Finder"
 end tell
 EOF
 
-chflags hidden "$MOUNT/.background" || true
-chflags hidden "$MOUNT/Install Grok for macOS.command" "$MOUNT/If the Mac blocks it.txt" || true
+chflags hidden "$MOUNT/.background" "$MOUNT/.install" || true
+SetFile -a V "$MOUNT/.background" "$MOUNT/.install" 2>/dev/null || true
 sync
 sleep 2
+
+VISIBLE="$(ls -1 "$MOUNT")"
+if [[ "$VISIBLE" != "Start here.html" ]]; then
+  echo "Disk image must show only Start here.html. Visible items:" >&2
+  echo "$VISIBLE" >&2
+  exit 1
+fi
+test -f "$MOUNT/.install/Install Grok for macOS.command"
+test -x "$MOUNT/.install/apply-app.sh"
+test -d "$MOUNT/.install/App/Grok.app"
 
 hdiutil detach "$MOUNT" >/dev/null
 sudo rmdir "$MOUNT" >/dev/null 2>&1 || true

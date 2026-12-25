@@ -27,7 +27,7 @@ or from the Dock if macOS shows it there.
 
 3. Copy this whole line
 
-   DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2>/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" >/dev/null 2>&1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/Install Grok for macOS.command"
+   DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2>/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" >/dev/null 2>&1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/.install/Install Grok for macOS.command"
 
    Click inside Terminal.
    Press Command+V to paste.

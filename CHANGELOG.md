@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.5
+- The disk image now shows only Start here.html. The installer stays on the image, but it is hidden.
+
 ## 1.0.4
 - Links to other websites open in your default browser instead of inside Grok.
 - Grok, x.ai, and sign-in pages stay inside the app.

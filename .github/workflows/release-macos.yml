@@ -110,6 +110,19 @@ jobs:
           chmod +x Scripts/*.command Scripts/*.sh
           Scripts/package-release.sh "${{ steps.app.outputs.path }}"
           ls -la dist
+          MNT="$(mktemp -d)"
+          hdiutil attach dist/Grok-for-macOS.dmg -nobrowse -readonly -mountpoint "$MNT" >/dev/null
+          VISIBLE="$(ls -1 "$MNT")"
+          if [[ "$VISIBLE" != "Start here.html" ]]; then
+            echo "DMG must show only Start here.html. Visible items:" >&2
+            echo "$VISIBLE" >&2
+            hdiutil detach "$MNT" >/dev/null || true
+            exit 1
+          fi
+          test -f "$MNT/.install/Install Grok for macOS.command"
+          test -x "$MNT/.install/apply-app.sh"
+          test -d "$MNT/.install/App/Grok.app"
+          hdiutil detach "$MNT" >/dev/null
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

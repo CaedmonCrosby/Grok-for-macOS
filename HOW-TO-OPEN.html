@@ -52,7 +52,7 @@
     <li>
       Click the button below to copy the command. Then click in Terminal,
       press Command+V, and press Return.
-      <textarea id="command" aria-label="Terminal command" readonly>DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2&gt;/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" &gt;/dev/null 2&gt;&amp;1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/Install Grok for macOS.command"</textarea>
+      <textarea id="command" aria-label="Terminal command" readonly>DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2&gt;/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" &gt;/dev/null 2&gt;&amp;1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/.install/Install Grok for macOS.command"</textarea>
       <button id="copy" type="button">Copy command</button>
       <p id="status" role="status" aria-live="polite"></p>
     </li>
