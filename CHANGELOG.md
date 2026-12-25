@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.13
+- The setup guide is clearer, and the copy button turns green and says Copied!
+
 ## 1.0.11
 - The setup guide is shorter, and it says plainly what the install command does.
 
