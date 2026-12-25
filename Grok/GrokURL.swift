@@ -6,9 +6,17 @@ enum GrokURL {
         "x.ai",
         "spacexsi.com",
         "accounts.google.com",
-        "appleid.apple.com",
+        "accounts.youtube.com",
+        "google.com",
+        "gstatic.com",
+        "apple.com",
+        "github.com",
         "login.microsoftonline.com",
         "login.live.com",
+        "account.live.com",
+        "recaptcha.net",
+        "hcaptcha.com",
+        "challenges.cloudflare.com",
         "x.com",
         "twitter.com"
     ]

@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 import AppKit
 
-final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate {
+final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate {
     let webView: WKWebView
 
     @Published var canGoBack = false
@@ -11,8 +11,11 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     @Published var loadError: String?
     @Published var pageTitle = "Grok"
 
+    private static let safariUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+
     private var observations: [NSKeyValueObservation] = []
     private var lastRequestedURL: URL?
+    private var popupWindows: [NSWindow] = []
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -22,7 +25,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         let view = WKWebView(frame: .zero, configuration: config)
         view.allowsBackForwardNavigationGestures = true
         // Look like Safari so sign-in pages do not refuse the window.
-        view.customUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+        view.customUserAgent = Self.safariUserAgent
         self.webView = view
         super.init()
         view.uiDelegate = self
@@ -82,10 +85,12 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        guard webView === self.webView else { return }
         loadError = nil
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        guard webView === self.webView else { return }
         loadError = nil
     }
 
@@ -94,6 +99,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         didFailProvisionalNavigation navigation: WKNavigation!,
         withError error: Error
     ) {
+        guard webView === self.webView else { return }
         showLoadError(for: error)
     }
 
@@ -102,6 +108,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         didFail navigation: WKNavigation!,
         withError error: Error
     ) {
+        guard webView === self.webView else { return }
         showLoadError(for: error)
     }
 
@@ -112,7 +119,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         }
     }
 
-    /// Keep Grok and sign-in navigations in this window; send other sites to the browser.
+    /// Keep Grok and sign-in navigations in this window; send other clicked links to the browser.
     func webView(
         _ webView: WKWebView,
         decidePolicyFor navigationAction: WKNavigationAction,
@@ -121,14 +128,16 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         if let url = navigationAction.request.url,
            let scheme = url.scheme?.lowercased(),
            scheme == "http" || scheme == "https" {
-            guard GrokURL.isInAppWebURL(url) else {
-                if !NSWorkspace.shared.open(url) {
-                    NSLog("Could not open external URL host: %@", url.host ?? "(unknown)")
-                }
+            let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
+            let clickedLink = navigationAction.navigationType == .linkActivated
+            if clickedLink && isMainFrame && !GrokURL.isInAppWebURL(url) {
+                openExternally(url)
                 decisionHandler(.cancel)
                 return
             }
-            lastRequestedURL = url
+            if webView === self.webView {
+                lastRequestedURL = url
+            }
         }
         decisionHandler(.allow)
     }
@@ -139,10 +148,56 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         for navigationAction: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        if let url = navigationAction.request.url {
-            webView.load(URLRequest(url: url))
+        if let url = navigationAction.request.url,
+           navigationAction.navigationType == .linkActivated,
+           let scheme = url.scheme?.lowercased(),
+           scheme == "http" || scheme == "https",
+           !GrokURL.isInAppWebURL(url) {
+            openExternally(url)
+            return nil
         }
-        return nil
+
+        let width = windowFeatures.width?.doubleValue ?? 520
+        let height = windowFeatures.height?.doubleValue ?? 680
+        let popup = WKWebView(
+            frame: NSRect(x: 0, y: 0, width: width, height: height),
+            configuration: configuration
+        )
+        popup.customUserAgent = Self.safariUserAgent
+        popup.allowsBackForwardNavigationGestures = true
+        popup.navigationDelegate = self
+        popup.uiDelegate = self
+
+        let window = NSWindow(
+            contentRect: popup.frame,
+            styleMask: [.titled, .closable, .resizable, .miniaturizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Sign in"
+        window.contentView = popup
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        popupWindows.append(window)
+        return popup
+    }
+
+    func webViewDidClose(_ webView: WKWebView) {
+        guard let window = popupWindows.first(where: { $0.contentView === webView }) else { return }
+        window.close()
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        popupWindows.removeAll { $0 === window }
+    }
+
+    private func openExternally(_ url: URL) {
+        if !NSWorkspace.shared.open(url) {
+            NSLog("Could not open external URL host: %@", url.host ?? "(unknown)")
+        }
     }
 }
 

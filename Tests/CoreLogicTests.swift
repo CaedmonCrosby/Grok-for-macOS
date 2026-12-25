@@ -46,7 +46,11 @@ enum CoreLogicTests {
         expect(GrokURL.isInAppWebURL(URL(string: "https://grok.x.ai/chat")!), "x.ai subdomains should stay in-app")
         expect(GrokURL.isInAppWebURL(URL(string: "https://spacexsi.com/login")!), "SpaceXSI should stay in-app")
         expect(GrokURL.isInAppWebURL(URL(string: "https://accounts.google.com/")!), "Google sign-in should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://accounts.youtube.com/")!), "Google sign-in follow-up should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://idmsa.apple.com/")!), "Apple sign-in follow-up should stay in-app")
+        expect(GrokURL.isInAppWebURL(URL(string: "https://github.com/login")!), "GitHub sign-in should stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "https://example.com/")!), "Other sites should open externally")
+        expect(!GrokURL.isInAppWebURL(URL(string: "https://notapple.com/")!), "Lookalike Apple domains must not stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "https://notgrok.com/")!), "Lookalike domains must not stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "ftp://grok.com/")!), "Non-web schemes are not in-app web URLs")
     }

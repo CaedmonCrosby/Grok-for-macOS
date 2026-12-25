@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.16
+- Sign-in with X, Google, Apple, and GitHub stays in the app.
+
 ## 1.0.15
 - The setup guide explains the install command in simpler words.
 
