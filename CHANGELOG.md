@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.15
+- The setup guide explains the install command in simpler words.
+
 ## 1.0.14
 - The setup guide shows the full install command and explains what each line does.
 - After a copy, the button says Copied! and stays in the same black-and-white style as the page.

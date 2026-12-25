@@ -197,16 +197,14 @@ xattr -dr com.apple.quarantine "$MNT"
       </div>
       <p id="copy-note" role="status"></p>
 
-      <h3>What each part does</h3>
+      <h3>What this command does</h3>
       <ol class="plain">
-        <li>Finds the newest <code>Grok-for-macOS.dmg</code> in Downloads.</li>
-        <li>The <code>xattr</code> lines clear the mark macOS puts on files downloaded from the internet, so the installer on the disk image can run.</li>
-        <li>The <code>hdiutil</code> lines open that disk image in your home folder, at <code>Grok-install</code>.</li>
-        <li>The last line runs <code>Install Grok for macOS.command</code> from the <code>.install</code> folder on that disk image.</li>
-        <li>That installer copies Grok into Applications, opens it, and adds it to the Dock. The Dock may close and reopen for a moment.</li>
-        <li>The command runs as your user account. It does not use an administrator password. It writes a log to <code>Library/Logs/Grok-install.log</code>.</li>
+        <li>Finds Grok in your Downloads folder.</li>
+        <li>Opens the download and installs Grok.</li>
+        <li>Puts Grok in Applications, opens it, and adds it to the Dock.</li>
+        <li>The Dock may close and reopen for a moment.</li>
+        <li>You will not be asked for a password.</li>
       </ol>
-      <p class="muted" style="margin-top: 12px;">You can read the installer itself: <a href="https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/Scripts/Install-Grok.command">Scripts/Install-Grok.command</a>.</p>
     </section>
 
     <section>
