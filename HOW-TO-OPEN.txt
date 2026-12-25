@@ -25,9 +25,23 @@ or from the Dock if macOS shows it there.
    A window with a blinking cursor opens. That is Terminal.
 
 
-3. Copy this whole line
+3. Copy this command
 
-   DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2>/dev/null | head -1); if [ -z "$DMG" ]; then echo "Put Grok-for-macOS.dmg in Downloads first."; exit 1; fi; xattr -dr com.apple.quarantine "$DMG"; MNT="$HOME/Grok-install"; hdiutil detach "$MNT" >/dev/null 2>&1 || true; mkdir -p "$MNT"; hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"; xattr -dr com.apple.quarantine "$MNT"; /bin/bash "$MNT/.install/Install Grok for macOS.command"
+   DMG=$(ls -t "$HOME/Downloads"/Grok-for-macOS*.dmg 2>/dev/null | head -1)
+   if [ -z "$DMG" ]; then
+     echo "Put Grok-for-macOS.dmg in Downloads first."
+     exit 1
+   fi
+   xattr -dr com.apple.quarantine "$DMG"
+   MNT="$HOME/Grok-install"
+   hdiutil detach "$MNT" >/dev/null 2>&1 || true
+   mkdir -p "$MNT"
+   hdiutil attach "$DMG" -nobrowse -mountpoint "$MNT"
+   xattr -dr com.apple.quarantine "$MNT"
+   /bin/bash "$MNT/.install/Install Grok for macOS.command"
+
+   It installs Grok from this download into Applications and opens it.
+   It does not ask for a password, and it does not install anything else.
 
    Click inside Terminal.
    Press Command+V to paste.

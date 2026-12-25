@@ -1,6 +1,9 @@
 # Grok for macOS — What's New
 
-## 1.0.5
+## 1.0.11
+- The setup guide is shorter, and it says plainly what the install command does.
+
+## 1.0.7
 - The disk image now shows only Start here.html. The installer stays on the image, but it is hidden.
 
 ## 1.0.4

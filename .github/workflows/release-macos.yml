@@ -150,10 +150,10 @@ jobs:
 
             That link is the app. The green **Code** button on the repository page is only the source code.
 
-            ## If the Mac says Done and Move to Trash
-            Click **Done**. Open the disk image and double-click **Start here.html** for the step-by-step guide and Copy command button. You do this once.
+            ## Set up
+            Open the disk image and double-click **Start here.html**. Copy the command, paste it into Terminal, and press Return. You do this once.
 
-            The guide's Copy command runs the installer from the disk image. You only need to do this once.
+            This is an unofficial app. The setup guide explains what the command does. If macOS shows **Done** and **Move to Trash**, click **Done**.
 
             Press **Command+Shift+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
