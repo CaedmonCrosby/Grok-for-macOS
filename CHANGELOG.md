@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.17
+- Releases now require matching What's New notes before publishing.
+
 ## 1.0.16
 - Sign-in with X, Google, Apple, and GitHub stays in the app.
 
