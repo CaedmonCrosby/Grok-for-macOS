@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.18
+- Downloads now save through a native dialog, with status and error feedback.
+
 ## 1.0.17
 - Releases now require matching What's New notes before publishing.
 

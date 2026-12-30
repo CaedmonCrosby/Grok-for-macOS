@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 import AppKit
 
-final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate {
+final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigationDelegate, WKDownloadDelegate, NSWindowDelegate {
     let webView: WKWebView
 
     @Published var canGoBack = false
@@ -10,12 +10,16 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     @Published var isLoading = false
     @Published var loadError: String?
     @Published var pageTitle = "Grok"
+    @Published var downloadStatus: String?
 
     private static let safariUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
 
     private var observations: [NSKeyValueObservation] = []
     private var lastRequestedURL: URL?
     private var popupWindows: [NSWindow] = []
+    private var downloads: [ObjectIdentifier: WKDownload] = [:]
+    private var downloadWindows: [ObjectIdentifier: NSWindow] = [:]
+    private var downloadDestinations: [ObjectIdentifier: URL] = [:]
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -139,7 +143,99 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
                 lastRequestedURL = url
             }
         }
+
+        if navigationAction.shouldPerformDownload {
+            decisionHandler(.download)
+            return
+        }
         decisionHandler(.allow)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationResponse: WKNavigationResponse,
+        decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+    ) {
+        let isAttachment = (navigationResponse.response as? HTTPURLResponse)?
+            .value(forHTTPHeaderField: "Content-Disposition")?
+            .localizedLowercase
+            .contains("attachment") == true
+        decisionHandler(isAttachment || !navigationResponse.canShowMIMEType ? .download : .allow)
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        beginTracking(download, from: webView)
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        beginTracking(download, from: webView)
+    }
+
+    private func beginTracking(_ download: WKDownload, from webView: WKWebView) {
+        let identifier = ObjectIdentifier(download)
+        downloads[identifier] = download
+        if let window = webView.window {
+            downloadWindows[identifier] = window
+        }
+        download.delegate = self
+    }
+
+    func download(
+        _ download: WKDownload,
+        decideDestinationUsing response: URLResponse,
+        suggestedFilename: String,
+        completionHandler: @escaping (URL?) -> Void
+    ) {
+        let panel = NSSavePanel()
+        panel.canCreateDirectories = true
+        panel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        let filename = URL(fileURLWithPath: suggestedFilename).lastPathComponent
+        panel.nameFieldStringValue = filename.isEmpty ? "Download" : filename
+        panel.prompt = "Save"
+
+        let handleResponse: (NSApplication.ModalResponse) -> Void = { [weak self] result in
+            guard let self else {
+                completionHandler(nil)
+                return
+            }
+            guard result == .OK, let destination = panel.url else {
+                self.finishTracking(download)
+                completionHandler(nil)
+                return
+            }
+
+            self.downloadStatus = "Downloading \(destination.lastPathComponent)…"
+            self.downloadDestinations[ObjectIdentifier(download)] = destination
+            completionHandler(destination)
+        }
+
+        if let window = downloadWindows[ObjectIdentifier(download)] {
+            panel.beginSheetModal(for: window, completionHandler: handleResponse)
+        } else {
+            panel.begin(completionHandler: handleResponse)
+        }
+    }
+
+    func downloadDidFinish(_ download: WKDownload) {
+        let filename = downloadDestinations[ObjectIdentifier(download)]?.lastPathComponent ?? "file"
+        downloadStatus = "Saved \(filename)"
+        finishTracking(download)
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        guard (error as NSError).code != NSURLErrorCancelled else {
+            finishTracking(download)
+            return
+        }
+        downloadStatus = "Download failed: \(error.localizedDescription)"
+        finishTracking(download)
+    }
+
+    private func finishTracking(_ download: WKDownload) {
+        let identifier = ObjectIdentifier(download)
+        downloads.removeValue(forKey: identifier)
+        downloadWindows.removeValue(forKey: identifier)
+        downloadDestinations.removeValue(forKey: identifier)
     }
 
     func webView(

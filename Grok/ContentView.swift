@@ -32,6 +32,30 @@ struct ContentView: View {
                         .padding(8)
                 }
             }
+            .overlay(alignment: .bottom) {
+                if let downloadStatus = store.downloadStatus {
+                    HStack(spacing: 10) {
+                        if downloadStatus.hasPrefix("Downloading ") {
+                            ProgressView()
+                                .controlSize(.small)
+                        }
+                        Text(downloadStatus)
+                            .lineLimit(2)
+                        Button {
+                            store.downloadStatus = nil
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Dismiss download status")
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding()
+                }
+            }
             .sheet(isPresented: $model.showShareSheet) {
                 ShareLinkSheet(
                     text: $model.shareLinkText,
