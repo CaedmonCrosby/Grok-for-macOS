@@ -2,10 +2,13 @@ import AppKit
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject private var model: AppModel
+    @StateObject private var model = AppModel()
 
     var body: some View {
         GrokWebContent(model: model, store: model.webViewStore)
+            .onDisappear {
+                GrokWindowRegistry.unregister(model: model)
+            }
     }
 }
 
@@ -17,7 +20,7 @@ private struct GrokWebContent: View {
         WebView(store: store)
             .ignoresSafeArea()
             .navigationTitle(store.pageTitle)
-            .background(WindowTitleBridge(title: store.pageTitle))
+            .background(WindowSessionBridge(title: store.pageTitle, model: model))
             .overlay {
                 if let loadError = store.loadError {
                     ContentUnavailableView {
@@ -85,18 +88,37 @@ private struct GrokWebContent: View {
     }
 }
 
-private struct WindowTitleBridge: NSViewRepresentable {
+private struct WindowSessionBridge: NSViewRepresentable {
     let title: String
+    let model: AppModel
 
     func makeNSView(context: Context) -> NSView {
-        let view = NSView(frame: .zero)
+        let view = WindowSessionView()
+        view.model = model
         view.isHidden = true
         return view
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {
+        guard let view = nsView as? WindowSessionView else { return }
+        view.model = model
         DispatchQueue.main.async {
-            nsView.window?.title = title
+            view.window?.title = title
+            view.registerIfNeeded()
         }
+    }
+}
+
+private final class WindowSessionView: NSView {
+    var model: AppModel?
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        registerIfNeeded()
+    }
+
+    func registerIfNeeded() {
+        guard let model, let window else { return }
+        GrokWindowRegistry.register(model: model, window: window)
     }
 }

@@ -6,8 +6,6 @@ struct GrokApp: App {
     @Environment(\.openWindow) private var openWindow
     private static let feedbackURL = URL(string: "mailto:caedcros@gmail.com?subject=Feedback%20for%20Grok%20for%20macOS")!
 
-    @StateObject private var model = AppModel()
-
     init() {
         CloseWindowShortcut.install()
         AutoUpdater.checkSoonAfterLaunch()
@@ -16,7 +14,6 @@ struct GrokApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(model)
                 .frame(minWidth: 900, minHeight: 600)
         }
         .defaultSize(width: 1180, height: 780)
@@ -33,23 +30,23 @@ struct GrokApp: App {
             }
             CommandGroup(after: .newItem) {
                 Button("Open Share Link…") {
-                    model.openShareSheet()
+                    GrokWindowRegistry.modelForCommands()?.openShareSheet()
                 }
                 .keyboardShortcut("k", modifiers: [.command, .shift])
             }
             CommandMenu("Navigate") {
                 Button("Back") {
-                    model.webViewStore.goBack()
+                    GrokWindowRegistry.modelForCommands()?.webViewStore.goBack()
                 }
                 .keyboardShortcut(.leftArrow, modifiers: .command)
 
                 Button("Forward") {
-                    model.webViewStore.goForward()
+                    GrokWindowRegistry.modelForCommands()?.webViewStore.goForward()
                 }
                 .keyboardShortcut(.rightArrow, modifiers: .command)
 
                 Button("Reload") {
-                    model.webViewStore.reload()
+                    GrokWindowRegistry.modelForCommands()?.webViewStore.reload()
                 }
                 .keyboardShortcut("r", modifiers: .command)
             }
