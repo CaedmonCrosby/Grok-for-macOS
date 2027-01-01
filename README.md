@@ -2,6 +2,10 @@
 
 An unofficial macOS app for Grok.
 
+![Grok for macOS](screenshots/app.png)
+
+*Grok for macOS*
+
 ## Install
 
 1. Download the [latest DMG](https://github.com/CaedmonCrosby/Grok-for-macOS/releases/latest/download/Grok-for-macOS.dmg).
