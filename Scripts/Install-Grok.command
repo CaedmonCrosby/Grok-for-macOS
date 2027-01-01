@@ -59,6 +59,10 @@ if ! /bin/bash "$APPLY" "$SRC" "$DEST"; then
   /bin/bash "$APPLY" "$SRC" "$DEST" || fail "Could not copy Grok for macOS into Applications."
 fi
 remove_legacy_copy "$(dirname "$DEST")/Grok.app"
+ADOPT="$DEST/Contents/Resources/adopt-visible-app-name.sh"
+if [[ -f "$ADOPT" ]]; then
+  /bin/bash "$ADOPT" "$DEST" >/dev/null || true
+fi
 
 # Prefer launching the cleared copy. If Gatekeeper still blocks, send the user
 # straight to Privacy & Security (macOS Sequoia: Done / Move to Trash → Open Anyway).
@@ -82,6 +86,10 @@ add_to_dock() {
 <dict>\
   <key>tile-data</key>\
   <dict>\
+    <key>file-label</key>\
+    <string>Grok for macOS</string>\
+    <key>bundle-identifier</key>\
+    <string>com.caedmoncrosby.Grok</string>\
     <key>file-data</key>\
     <dict>\
       <key>_CFURLString</key>\

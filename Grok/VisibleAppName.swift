@@ -3,6 +3,7 @@ import Foundation
 
 /// Finder, the Dock, and permission prompts use the bundle filename.
 /// The update zip stays Grok.app; the installed copy is renamed on launch.
+/// Dock tiles also keep a stored label, so launch repairs pinned and recent items.
 enum VisibleAppName {
     static let displayName = "Grok for macOS"
     private static let legacyBundleName = "Grok.app"
@@ -12,7 +13,6 @@ enum VisibleAppName {
     @discardableResult
     static func relaunchIfBundleNameIsLegacy() -> Bool {
         let bundle = Bundle.main.bundleURL
-        guard bundle.lastPathComponent == legacyBundleName else { return false }
         guard Bundle.main.bundleIdentifier == "com.caedmoncrosby.Grok" else { return false }
         guard let script = Bundle.main.url(forResource: "adopt-visible-app-name", withExtension: "sh") else {
             return false
@@ -34,15 +34,16 @@ enum VisibleAppName {
 
         let printed = String(data: output.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8)?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let renamed = URL(fileURLWithPath: printed)
-        guard renamed.lastPathComponent == visibleBundleName,
-              FileManager.default.fileExists(atPath: renamed.path) else {
+        let adopted = URL(fileURLWithPath: printed)
+        guard bundle.lastPathComponent == legacyBundleName else { return false }
+        guard adopted.lastPathComponent == visibleBundleName,
+              FileManager.default.fileExists(atPath: adopted.path) else {
             return false
         }
 
         let open = Process()
         open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-        open.arguments = [renamed.path]
+        open.arguments = [adopted.path]
         do {
             try open.run()
             open.waitUntilExit()
