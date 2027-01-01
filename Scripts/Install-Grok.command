@@ -37,6 +37,7 @@ done
 
 osascript -e 'display notification "Installing Grok for macOS…" with title "Grok for macOS"' >/dev/null 2>&1 || true
 osascript -e 'tell application "Grok" to quit' >/dev/null 2>&1 || true
+osascript -e 'tell application "Grok for macOS" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
 DEST="/Applications/Grok.app"
@@ -91,7 +92,7 @@ add_to_dock() {
     sleep 0.3
   done
 
-  echo "Grok was not found in the Dock after updating Dock preferences." >&2
+  echo "Grok for macOS was not found in the Dock after updating Dock preferences." >&2
   return 1
 }
 
@@ -99,7 +100,7 @@ if add_to_dock "$DEST"; then
   osascript <<'EOF'
 display dialog "Grok for macOS is installed, open, and on your Dock.
 
-Next time, click Grok on the Dock.
+Next time, click Grok for macOS on the Dock.
 
 To open a shared chat, press Command+Shift+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF
@@ -107,7 +108,7 @@ else
   osascript <<'EOF'
 display dialog "Grok for macOS is installed and open, but macOS did not add it to your Dock.
 
-Open Applications and drag Grok.app onto the Dock to pin it.
+Open Applications and drag Grok for macOS onto the Dock to pin it.
 
 To open a shared chat, press Command+Shift+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF

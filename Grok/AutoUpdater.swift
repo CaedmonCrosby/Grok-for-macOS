@@ -89,8 +89,8 @@ enum AutoUpdater {
         }
 
         let alert = NSAlert()
-        alert.messageText = "Update Grok?"
-        alert.informativeText = "Version \(remote) is ready. Grok will close, update, and reopen."
+        alert.messageText = "Update Grok for macOS?"
+        alert.informativeText = "Version \(remote) is ready. Grok for macOS will close, update, and reopen."
         alert.alertStyle = .informational
         alert.addButton(withTitle: "Update")
         alert.addButton(withTitle: "Later")
@@ -191,7 +191,7 @@ enum AutoUpdater {
         if [[ ! -e \(shellQuote(dest)) && -e \(shellQuote(previous)) ]]; then
           /bin/mv \(shellQuote(previous)) \(shellQuote(dest)) || true
         fi
-        /usr/bin/osascript -e 'display alert "Update failed" message "The new copy could not be put in place. The previous Grok app was left installed." as warning' >/dev/null 2>&1 || true
+        /usr/bin/osascript -e 'display alert "Update failed" message "The new copy could not be put in place. The previous Grok for macOS app was left installed." as warning' >/dev/null 2>&1 || true
         if [[ -d \(shellQuote(dest)) ]]; then
           /usr/bin/open \(shellQuote(dest)) || true
         fi

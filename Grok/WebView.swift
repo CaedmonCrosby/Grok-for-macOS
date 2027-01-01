@@ -9,7 +9,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     @Published var canGoForward = false
     @Published var isLoading = false
     @Published var loadError: String?
-    @Published var pageTitle = "Grok"
+    @Published var pageTitle = "Grok for macOS"
     @Published var downloadStatus: String?
 
     private static let safariUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
@@ -65,7 +65,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
             pageTitle = host
             return
         }
-        pageTitle = "Grok"
+        pageTitle = "Grok for macOS"
     }
 
     deinit {

@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.22
+- The app is now named Grok for macOS in the menu bar, Dock, About box, window title, installer, and setup guide.
+
 ## 1.0.21
 - Updates are checked before they install.
 - A failed update leaves the current app in place and shows a message.
