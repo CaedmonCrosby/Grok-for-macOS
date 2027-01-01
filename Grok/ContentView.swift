@@ -3,7 +3,15 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var model: AppModel
-    private var store: WebViewStore { model.webViewStore }
+
+    var body: some View {
+        GrokWebContent(model: model, store: model.webViewStore)
+    }
+}
+
+private struct GrokWebContent: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var store: WebViewStore
 
     var body: some View {
         WebView(store: store)

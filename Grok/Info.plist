@@ -28,5 +28,7 @@
 	<string>NSApplication</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Grok uses the microphone for voice conversations and dictation.</string>
 </dict>
 </plist>

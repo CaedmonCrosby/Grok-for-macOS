@@ -20,6 +20,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     private var downloads: [ObjectIdentifier: WKDownload] = [:]
     private var downloadWindows: [ObjectIdentifier: NSWindow] = [:]
     private var downloadDestinations: [ObjectIdentifier: URL] = [:]
+    private var downloadStagingURLs: [ObjectIdentifier: URL] = [:]
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -117,7 +118,10 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     }
 
     private func showLoadError(for error: Error) {
-        guard (error as NSError).code != NSURLErrorCancelled else { return }
+        let nsError = error as NSError
+        guard nsError.code != NSURLErrorCancelled else { return }
+        // A navigation that becomes a download reports "Frame load interrupted".
+        guard !(nsError.domain == "WebKitErrorDomain" && nsError.code == 102) else { return }
         DispatchQueue.main.async {
             self.loadError = "Check your internet connection and try again."
         }
@@ -139,7 +143,7 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
                 decisionHandler(.cancel)
                 return
             }
-            if webView === self.webView {
+            if webView === self.webView, navigationAction.targetFrame?.isMainFrame == true {
                 lastRequestedURL = url
             }
         }
@@ -204,9 +208,12 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
                 return
             }
 
+            // WebKit will not write to a path that already exists, including after Replace.
+            let staging = Self.unusedDownloadURL(beside: destination)
             self.downloadStatus = "Downloading \(destination.lastPathComponent)…"
             self.downloadDestinations[ObjectIdentifier(download)] = destination
-            completionHandler(destination)
+            self.downloadStagingURLs[ObjectIdentifier(download)] = staging
+            completionHandler(staging)
         }
 
         if let window = downloadWindows[ObjectIdentifier(download)] {
@@ -217,12 +224,20 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     }
 
     func downloadDidFinish(_ download: WKDownload) {
-        let filename = downloadDestinations[ObjectIdentifier(download)]?.lastPathComponent ?? "file"
-        downloadStatus = "Saved \(filename)"
+        let identifier = ObjectIdentifier(download)
+        let filename = downloadDestinations[identifier]?.lastPathComponent ?? "file"
+        do {
+            try placeFinishedDownload(for: download)
+            downloadStatus = "Saved \(filename)"
+        } catch {
+            removeStagingFile(for: download)
+            downloadStatus = "Download failed: \(error.localizedDescription)"
+        }
         finishTracking(download)
     }
 
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        removeStagingFile(for: download)
         guard (error as NSError).code != NSURLErrorCancelled else {
             finishTracking(download)
             return
@@ -236,6 +251,35 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         downloads.removeValue(forKey: identifier)
         downloadWindows.removeValue(forKey: identifier)
         downloadDestinations.removeValue(forKey: identifier)
+        downloadStagingURLs.removeValue(forKey: identifier)
+    }
+
+    private static func unusedDownloadURL(beside destination: URL) -> URL {
+        let directory = destination.deletingLastPathComponent()
+        let name = destination.lastPathComponent
+        var candidate: URL
+        repeat {
+            candidate = directory.appendingPathComponent(".\(name).download-\(UUID().uuidString)")
+        } while FileManager.default.fileExists(atPath: candidate.path)
+        return candidate
+    }
+
+    private func placeFinishedDownload(for download: WKDownload) throws {
+        let identifier = ObjectIdentifier(download)
+        guard let destination = downloadDestinations[identifier],
+              let staging = downloadStagingURLs[identifier] else {
+            return
+        }
+        if FileManager.default.fileExists(atPath: destination.path) {
+            _ = try FileManager.default.replaceItemAt(destination, withItemAt: staging)
+        } else {
+            try FileManager.default.moveItem(at: staging, to: destination)
+        }
+    }
+
+    private func removeStagingFile(for download: WKDownload) {
+        guard let staging = downloadStagingURLs[ObjectIdentifier(download)] else { return }
+        try? FileManager.default.removeItem(at: staging)
     }
 
     func webView(
@@ -278,6 +322,70 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
         window.makeKeyAndOrderFront(nil)
         popupWindows.append(window)
         return popup
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        runOpenPanelWith parameters: WKOpenPanelParameters,
+        initiatedByFrame frame: WKFrameInfo,
+        completionHandler: @escaping ([URL]?) -> Void
+    ) {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = parameters.allowsDirectories
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+        panel.canCreateDirectories = false
+
+        let finish: (NSApplication.ModalResponse) -> Void = { result in
+            completionHandler(result == .OK ? panel.urls : nil)
+        }
+        if let window = webView.window {
+            panel.beginSheetModal(for: window, completionHandler: finish)
+        } else {
+            panel.begin(completionHandler: finish)
+        }
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        runJavaScriptConfirmPanelWithMessage message: String,
+        initiatedByFrame frame: WKFrameInfo,
+        completionHandler: @escaping (Bool) -> Void
+    ) {
+        let alert = NSAlert()
+        alert.messageText = frame.request.url?.host ?? "Grok"
+        alert.informativeText = message
+        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: "Cancel")
+
+        let finish: (NSApplication.ModalResponse) -> Void = { result in
+            completionHandler(result == .alertFirstButtonReturn)
+        }
+        if let window = webView.window {
+            alert.beginSheetModal(for: window, completionHandler: finish)
+        } else {
+            finish(alert.runModal())
+        }
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+        initiatedByFrame frame: WKFrameInfo,
+        type: WKMediaCaptureType,
+        decisionHandler: @escaping (WKPermissionDecision) -> Void
+    ) {
+        let grokOrigin = origin.protocol == "https" && GrokURL.isGrokOwnedHost(origin.host)
+        switch type {
+        case .microphone:
+            decisionHandler(grokOrigin ? .grant : .deny)
+        case .camera, .cameraAndMicrophone:
+            // Voice with Vision is documented for iOS and Android. The website's image
+            // features upload files, so this app does not ask for the camera.
+            decisionHandler(.deny)
+        @unknown default:
+            decisionHandler(.deny)
+        }
     }
 
     func webViewDidClose(_ webView: WKWebView) {
