@@ -1,5 +1,9 @@
 # Grok for macOS — What's New
 
+## 1.0.21
+- Updates are checked before they install.
+- A failed update leaves the current app in place and shows a message.
+
 ## 1.0.20
 - Each window keeps its own Grok page, so File → New Window no longer blanks the first window.
 

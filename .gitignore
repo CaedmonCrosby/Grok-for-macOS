@@ -23,6 +23,11 @@ xcuserdata/
 *~
 .idea/
 
+# Update signing private keys. The public key is committed; the private key is not.
+*.update-private.pem
+grok-update-private.pem
+update-signing-private.pem
+
 # Accidental local extract of release zip
 Grok-for-macOS-1/
 Grok-for-macOS-*/
