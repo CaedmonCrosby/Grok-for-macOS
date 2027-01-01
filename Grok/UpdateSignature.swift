@@ -23,15 +23,15 @@ enum UpdateSignature {
         var errorDescription: String? {
             switch self {
             case .missingPublicKey:
-                return "This copy of Grok cannot check update signatures, so the update was not installed."
+                return "This copy of Grok for macOS cannot check update signatures, so the update was not installed."
             case .invalidPublicKey:
                 return "The update signing key in this app is not valid, so the update was not installed."
             case .missingSignature:
-                return "This update is not signed, so Grok did not install it."
+                return "This update is not signed, so Grok for macOS did not install it."
             case .invalidSignature:
-                return "The update signature is not valid, so Grok did not install it."
+                return "The update signature is not valid, so Grok for macOS did not install it."
             case .archiveMismatch:
-                return "The update file does not match its signature, so Grok did not install it."
+                return "The update file does not match its signature, so Grok for macOS did not install it."
             }
         }
     }

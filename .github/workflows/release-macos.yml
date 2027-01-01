@@ -34,6 +34,7 @@ jobs:
           "$RUNNER_TEMP/grok-core-tests"
           bash Tests/apply-app-tests.sh
           bash Tests/sign-update-tests.sh
+          bash Tests/adopt-visible-app-name-tests.sh
 
       - name: Version
         id: ver
@@ -111,13 +112,18 @@ jobs:
           PLIST="$APP/Contents/Info.plist"
           VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
           BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")"
+          DISPLAY_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")"
+          BUNDLE_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' "$PLIST")"
           EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PLIST")"
           echo "Built $BUNDLE_ID $VERSION"
           [[ "$VERSION" == "${{ steps.ver.outputs.marketing }}" ]] || { echo "Version mismatch: $VERSION" >&2; exit 1; }
           [[ "$BUNDLE_ID" == "com.caedmoncrosby.Grok" ]] || { echo "Unexpected bundle id: $BUNDLE_ID" >&2; exit 1; }
+          [[ "$DISPLAY_NAME" == "Grok for macOS" ]] || { echo "Unexpected display name: $DISPLAY_NAME" >&2; exit 1; }
+          [[ "$BUNDLE_NAME" == "Grok for macOS" ]] || { echo "Unexpected bundle name: $BUNDLE_NAME" >&2; exit 1; }
           test -x "$APP/Contents/MacOS/$EXECUTABLE"
           test -s "$APP/Contents/Resources/Assets.car"
           test -f "$APP/Contents/Resources/apply-app.sh"
+          test -f "$APP/Contents/Resources/adopt-visible-app-name.sh"
           test -f "$APP/Contents/Resources/CHANGELOG.md"
           test -f "$APP/Contents/Resources/update-signing-public-key.txt"
           ls -la "$APP"
@@ -186,7 +192,7 @@ jobs:
 
             Press **Command+Shift+K** to paste a Grok share link. Choose **Help → Send Feedback…** to email the developer.
 
-            View the app's changelog from **Grok → What's New…** or in [CHANGELOG.md](https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/CHANGELOG.md).
+            View the app's changelog from **Grok for macOS → What's New…** or in [CHANGELOG.md](https://github.com/CaedmonCrosby/Grok-for-macOS/blob/main/CHANGELOG.md).
 
             Installed copies check GitHub for newer releases (`Grok.app.zip`) and can update themselves. Current releases still download `Grok.app.zip`. Newer copies also check `Grok.app.zip.sig` before installing.
 

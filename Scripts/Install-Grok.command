@@ -37,13 +37,31 @@ done
 
 osascript -e 'display notification "Installing Grok for macOS…" with title "Grok for macOS"' >/dev/null 2>&1 || true
 osascript -e 'tell application "Grok" to quit' >/dev/null 2>&1 || true
+osascript -e 'tell application "Grok for macOS" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
-DEST="/Applications/Grok.app"
+remove_legacy_copy() {
+  local legacy="$1"
+  [[ -d "$legacy" ]] || return 0
+  local plist="$legacy/Contents/Info.plist"
+  local id=""
+  if [[ -x /usr/libexec/PlistBuddy ]]; then
+    id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist" 2>/dev/null || true)"
+  fi
+  [[ "$id" == "com.caedmoncrosby.Grok" ]] || return 0
+  rm -rf "$legacy"
+}
+
+DEST="/Applications/Grok for macOS.app"
 if ! /bin/bash "$APPLY" "$SRC" "$DEST"; then
   mkdir -p "${HOME}/Applications"
-  DEST="${HOME}/Applications/Grok.app"
+  DEST="${HOME}/Applications/Grok for macOS.app"
   /bin/bash "$APPLY" "$SRC" "$DEST" || fail "Could not copy Grok for macOS into Applications."
+fi
+remove_legacy_copy "$(dirname "$DEST")/Grok.app"
+ADOPT="$DEST/Contents/Resources/adopt-visible-app-name.sh"
+if [[ -f "$ADOPT" ]]; then
+  /bin/bash "$ADOPT" "$DEST" >/dev/null || true
 fi
 
 # Prefer launching the cleared copy. If Gatekeeper still blocks, send the user
@@ -68,6 +86,10 @@ add_to_dock() {
 <dict>\
   <key>tile-data</key>\
   <dict>\
+    <key>file-label</key>\
+    <string>Grok for macOS</string>\
+    <key>bundle-identifier</key>\
+    <string>com.caedmoncrosby.Grok</string>\
     <key>file-data</key>\
     <dict>\
       <key>_CFURLString</key>\
@@ -91,7 +113,7 @@ add_to_dock() {
     sleep 0.3
   done
 
-  echo "Grok was not found in the Dock after updating Dock preferences." >&2
+  echo "Grok for macOS was not found in the Dock after updating Dock preferences." >&2
   return 1
 }
 
@@ -99,7 +121,7 @@ if add_to_dock "$DEST"; then
   osascript <<'EOF'
 display dialog "Grok for macOS is installed, open, and on your Dock.
 
-Next time, click Grok on the Dock.
+Next time, click Grok for macOS on the Dock.
 
 To open a shared chat, press Command+Shift+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF
@@ -107,7 +129,7 @@ else
   osascript <<'EOF'
 display dialog "Grok for macOS is installed and open, but macOS did not add it to your Dock.
 
-Open Applications and drag Grok.app onto the Dock to pin it.
+Open Applications and drag Grok for macOS onto the Dock to pin it.
 
 To open a shared chat, press Command+Shift+K and paste the link." buttons {"OK"} default button 1 with title "Grok for macOS"
 EOF

@@ -23,6 +23,8 @@
 		A1000000000000000000000F /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* CHANGELOG.md */; };
 		A10000000000000000000010 /* UpdateSignature.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* UpdateSignature.swift */; };
 		A10000000000000000000011 /* update-signing-public-key.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* update-signing-public-key.txt */; };
+		A10000000000000000000012 /* adopt-visible-app-name.sh in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* adopt-visible-app-name.sh */; };
+		A10000000000000000000013 /* VisibleAppName.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* VisibleAppName.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +47,8 @@
 		A20000000000000000000012 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		A20000000000000000000013 /* UpdateSignature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSignature.swift; sourceTree = "<group>"; };
 		A20000000000000000000014 /* update-signing-public-key.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "update-signing-public-key.txt"; sourceTree = "<group>"; };
+		A20000000000000000000015 /* adopt-visible-app-name.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "adopt-visible-app-name.sh"; path = "../Scripts/adopt-visible-app-name.sh"; sourceTree = "<group>"; };
+		A20000000000000000000016 /* VisibleAppName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisibleAppName.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,9 +81,11 @@
 				A20000000000000000000004 /* ShareLinkSheet.swift */,
 				A20000000000000000000005 /* GrokURL.swift */,
 				A2000000000000000000000B /* AutoUpdater.swift */,
+				A20000000000000000000016 /* VisibleAppName.swift */,
 				A20000000000000000000013 /* UpdateSignature.swift */,
 				A20000000000000000000014 /* update-signing-public-key.txt */,
 				A2000000000000000000000D /* apply-app.sh */,
+				A20000000000000000000015 /* adopt-visible-app-name.sh */,
 				A20000000000000000000006 /* Assets.xcassets */,
 				A20000000000000000000007 /* Info.plist */,
 				A20000000000000000000008 /* Grok.entitlements */,
@@ -159,6 +165,7 @@
 			files = (
 				A10000000000000000000006 /* Assets.xcassets in Resources */,
 				A1000000000000000000000A /* apply-app.sh in Resources */,
+				A10000000000000000000012 /* adopt-visible-app-name.sh in Resources */,
 				A1000000000000000000000F /* CHANGELOG.md in Resources */,
 				A10000000000000000000011 /* update-signing-public-key.txt in Resources */,
 			);
@@ -178,6 +185,7 @@
 				A10000000000000000000004 /* ShareLinkSheet.swift in Sources */,
 				A10000000000000000000005 /* GrokURL.swift in Sources */,
 				A10000000000000000000008 /* AutoUpdater.swift in Sources */,
+				A10000000000000000000013 /* VisibleAppName.swift in Sources */,
 				A10000000000000000000010 /* UpdateSignature.swift in Sources */,
 				A1000000000000000000000B /* VersionComparator.swift in Sources */,
 				A1000000000000000000000C /* UpdateCheckPolicy.swift in Sources */,

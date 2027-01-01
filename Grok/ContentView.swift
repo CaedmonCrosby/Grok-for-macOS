@@ -19,8 +19,8 @@ private struct GrokWebContent: View {
     var body: some View {
         WebView(store: store)
             .ignoresSafeArea()
-            .navigationTitle(store.pageTitle)
-            .background(WindowSessionBridge(title: store.pageTitle, model: model))
+            .navigationTitle(VisibleAppName.displayName)
+            .background(WindowSessionBridge(title: VisibleAppName.displayName, model: model))
             .overlay {
                 if let loadError = store.loadError {
                     ContentUnavailableView {
