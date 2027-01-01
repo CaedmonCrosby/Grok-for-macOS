@@ -1,5 +1,13 @@
 # Grok for macOS — What's New
 
+## 1.0.19
+- The + button can open a file picker, including more than one file.
+- Voice and dictation can use the microphone after macOS asks.
+- Load errors, the loading spinner, download messages, and the window title now appear.
+- A download no longer shows a false load error, and saving over an existing file replaces it.
+- Try Again reloads the Grok page, and a successful retry clears the error.
+- Website confirmations appear instead of always being answered Cancel.
+
 ## 1.0.18
 - Downloads now save through a native dialog, with status and error feedback.
 

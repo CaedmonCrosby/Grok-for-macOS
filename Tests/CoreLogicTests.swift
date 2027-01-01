@@ -5,6 +5,7 @@ enum CoreLogicTests {
     static func main() {
         testShareLinkParsing()
         testInAppWebURLPolicy()
+        testGrokOwnedHostPolicy()
         testChangelogParsing()
         testVersionComparison()
         testUpdateCheckPolicy()
@@ -53,6 +54,17 @@ enum CoreLogicTests {
         expect(!GrokURL.isInAppWebURL(URL(string: "https://notapple.com/")!), "Lookalike Apple domains must not stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "https://notgrok.com/")!), "Lookalike domains must not stay in-app")
         expect(!GrokURL.isInAppWebURL(URL(string: "ftp://grok.com/")!), "Non-web schemes are not in-app web URLs")
+    }
+
+    private static func testGrokOwnedHostPolicy() {
+        expect(GrokURL.isGrokOwnedHost("grok.com"), "grok.com is a Grok site")
+        expect(GrokURL.isGrokOwnedHost("www.grok.com"), "Grok subdomains are Grok sites")
+        expect(GrokURL.isGrokOwnedHost("GROK.COM"), "Grok host checks should ignore case")
+        expect(GrokURL.isGrokOwnedHost("grok.x.ai"), "grok.x.ai is a Grok site")
+        expect(!GrokURL.isGrokOwnedHost("x.ai"), "x.ai itself is not a Grok chat host")
+        expect(!GrokURL.isGrokOwnedHost("accounts.google.com"), "Sign-in hosts are not Grok sites")
+        expect(!GrokURL.isGrokOwnedHost("notgrok.com"), "Lookalike hosts are not Grok sites")
+        expect(!GrokURL.isGrokOwnedHost("grok.com.evil.example"), "Hosts that only contain grok.com are not Grok sites")
     }
 
     private static func testChangelogParsing() {

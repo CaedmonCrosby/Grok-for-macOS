@@ -31,6 +31,17 @@ enum GrokURL {
 
     static let home = URL(string: "https://grok.com")!
 
+    private static let grokOwnedHostRoots: Set<String> = [
+        "grok.com",
+        "grok.x.ai"
+    ]
+
+    /// Grok's own sites, not the sign-in pages that also stay in the app.
+    static func isGrokOwnedHost(_ host: String) -> Bool {
+        let host = host.lowercased()
+        return grokOwnedHostRoots.contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
+
     static func isInAppWebURL(_ url: URL) -> Bool {
         guard let scheme = url.scheme?.lowercased(),
               scheme == "http" || scheme == "https",
