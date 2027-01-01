@@ -56,16 +56,8 @@ final class WebViewStore: NSObject, ObservableObject, WKUIDelegate, WKNavigation
     }
 
     private func refreshPageTitle() {
-        let title = webView.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if !title.isEmpty {
-            pageTitle = title
-            return
-        }
-        if let host = webView.url?.host, !host.isEmpty {
-            pageTitle = host
-            return
-        }
-        pageTitle = "Grok for macOS"
+        // The window title stays the app name. The Grok page keeps its own title.
+        pageTitle = VisibleAppName.displayName
     }
 
     deinit {

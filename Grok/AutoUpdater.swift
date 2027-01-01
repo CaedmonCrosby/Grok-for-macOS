@@ -242,7 +242,9 @@ enum AutoUpdater {
         guard let kids = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else {
             return nil
         }
-        if let direct = kids.first(where: { $0.lastPathComponent == "Grok.app" }) {
+        if let direct = kids.first(where: {
+            $0.lastPathComponent == "Grok.app" || $0.lastPathComponent == "Grok for macOS.app"
+        }) {
             return direct
         }
         for kid in kids where kid.hasDirectoryPath {

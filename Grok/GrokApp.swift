@@ -7,6 +7,9 @@ struct GrokApp: App {
     private static let feedbackURL = URL(string: "mailto:caedcros@gmail.com?subject=Feedback%20for%20Grok%20for%20macOS")!
 
     init() {
+        if VisibleAppName.relaunchIfBundleNameIsLegacy() {
+            exit(0)
+        }
         CloseWindowShortcut.install()
         AutoUpdater.checkSoonAfterLaunch()
     }

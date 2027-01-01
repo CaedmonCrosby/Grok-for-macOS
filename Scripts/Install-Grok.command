@@ -40,12 +40,25 @@ osascript -e 'tell application "Grok" to quit' >/dev/null 2>&1 || true
 osascript -e 'tell application "Grok for macOS" to quit' >/dev/null 2>&1 || true
 sleep 0.4
 
-DEST="/Applications/Grok.app"
+remove_legacy_copy() {
+  local legacy="$1"
+  [[ -d "$legacy" ]] || return 0
+  local plist="$legacy/Contents/Info.plist"
+  local id=""
+  if [[ -x /usr/libexec/PlistBuddy ]]; then
+    id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist" 2>/dev/null || true)"
+  fi
+  [[ "$id" == "com.caedmoncrosby.Grok" ]] || return 0
+  rm -rf "$legacy"
+}
+
+DEST="/Applications/Grok for macOS.app"
 if ! /bin/bash "$APPLY" "$SRC" "$DEST"; then
   mkdir -p "${HOME}/Applications"
-  DEST="${HOME}/Applications/Grok.app"
+  DEST="${HOME}/Applications/Grok for macOS.app"
   /bin/bash "$APPLY" "$SRC" "$DEST" || fail "Could not copy Grok for macOS into Applications."
 fi
+remove_legacy_copy "$(dirname "$DEST")/Grok.app"
 
 # Prefer launching the cleared copy. If Gatekeeper still blocks, send the user
 # straight to Privacy & Security (macOS Sequoia: Done / Move to Trash → Open Anyway).
