@@ -9,6 +9,7 @@ enum CoreLogicTests {
         testChangelogParsing()
         testVersionComparison()
         testUpdateCheckPolicy()
+        testUpdateSignatureParsing()
         print("Core logic tests passed.")
     }
 
@@ -130,6 +131,43 @@ enum CoreLogicTests {
                 now: now
             ),
             "Stable builds should check after the full week has elapsed"
+        )
+    }
+
+    private static func testUpdateSignatureParsing() {
+        let publicKey = Data(repeating: 7, count: 32).base64EncodedString()
+        let signature = Data(repeating: 9, count: 64).base64EncodedString()
+        expect(
+            UpdateSignature.publicKeyData(from: "# comment\n\(publicKey)\n")?.count == 32,
+            "A 32-byte public key should parse"
+        )
+        expect(
+            UpdateSignature.signatureData(from: "\(signature)\n")?.count == 64,
+            "A 64-byte signature should parse"
+        )
+        expect(
+            UpdateSignature.publicKeyData(from: "# only comments\n") == nil,
+            "A public key file with no key must be rejected"
+        )
+        expect(
+            UpdateSignature.publicKeyData(from: Data(repeating: 1, count: 16).base64EncodedString()) == nil,
+            "A short public key must be rejected"
+        )
+        expect(
+            UpdateSignature.signatureData(from: "not-base64") == nil,
+            "A malformed signature must be rejected"
+        )
+        expect(
+            UpdateSignature.hasPublicKey("# comment only") == false,
+            "Missing public keys must fail closed"
+        )
+        expect(
+            UpdateSignature.archiveAssetName == "Grok.app.zip",
+            "Current releases still publish Grok.app.zip for the existing updater"
+        )
+        expect(
+            UpdateSignature.signatureAssetName == "Grok.app.zip.sig",
+            "Signed builds publish a matching signature asset"
         )
     }
 

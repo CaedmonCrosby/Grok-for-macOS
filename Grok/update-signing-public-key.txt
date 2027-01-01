@@ -1,0 +1,3 @@
+# Paste the one-line base64 Ed25519 public key from Scripts/generate-update-signing-key.sh
+# The matching private key must stay out of git. Add it as the GitHub Actions secret
+# UPDATE_SIGNING_PRIVATE_KEY. Releases fail until both the public key and that secret exist.
