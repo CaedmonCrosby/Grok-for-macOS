@@ -5,7 +5,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APPLY="$ROOT/Scripts/apply-app.sh"
 WORKDIR="$(mktemp -d)"
-cleanup() { rm -rf "$WORKDIR"; }
+cleanup() {
+  chmod -R u+w "$WORKDIR" 2>/dev/null || true
+  rm -rf "$WORKDIR"
+}
 trap cleanup EXIT
 
 fail() {
@@ -52,20 +55,18 @@ assert_marker "$DEST" "new"
 [[ ! -e "${DEST}.previous" ]] || fail "previous leftover after success"
 
 # Copy failure must leave the working app untouched.
+# apply-app.sh copies with /usr/bin/ditto on macOS and cp only when ditto is absent,
+# so make the destination folder unwritable instead of stubbing one copy tool.
 SRC="$WORKDIR/copyfail/new/Grok.app"
-DEST="$WORKDIR/copyfail/Grok.app"
+DEST="$WORKDIR/copyfail/install/Grok.app"
 make_app "$SRC" "new"
 make_app "$DEST" "old"
-mkdir -p "$WORKDIR/copyfail/bin"
-cat > "$WORKDIR/copyfail/bin/cp" <<'EOF'
-#!/bin/bash
-echo "forced copy failure" >&2
-exit 1
-EOF
-chmod +x "$WORKDIR/copyfail/bin/cp"
-if PATH="$WORKDIR/copyfail/bin:$PATH" "$APPLY" "$SRC" "$DEST"; then
+chmod a-w "$WORKDIR/copyfail/install"
+if "$APPLY" "$SRC" "$DEST"; then
+  chmod u+w "$WORKDIR/copyfail/install"
   fail "copy failure should not succeed"
 fi
+chmod u+w "$WORKDIR/copyfail/install"
 assert_marker "$DEST" "old"
 [[ ! -e "${DEST}.incoming" ]] || fail "failed copy should remove the incomplete incoming app"
 

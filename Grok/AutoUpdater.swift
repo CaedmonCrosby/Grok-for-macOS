@@ -112,7 +112,11 @@ enum AutoUpdater {
     private static func showCheckFailure(_ error: Error) async {
         let alert = NSAlert()
         alert.messageText = "Couldn't Check for Updates"
-        alert.informativeText = "\(error.localizedDescription)\n\nCheck your internet connection and try again."
+        if error is UpdateSignature.Failure {
+            alert.informativeText = error.localizedDescription
+        } else {
+            alert.informativeText = "\(error.localizedDescription)\n\nCheck your internet connection and try again."
+        }
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Retry")
         alert.addButton(withTitle: "Cancel")
