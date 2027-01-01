@@ -1,5 +1,8 @@
 # Grok for macOS — What's New
 
+## 1.0.20
+- Each window keeps its own Grok page, so File → New Window no longer blanks the first window.
+
 ## 1.0.19
 - The + button can open a file picker, including more than one file.
 - Voice and dictation can use the microphone after macOS asks.
